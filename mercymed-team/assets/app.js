@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=23');
+  const response = await fetch(base + 'content/' + lang + '.json?v=24');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -264,7 +264,7 @@
         </div>
         <aside class="visit-card">
           <div class="visit-photo">
-            <img src="${base}assets/photos/clinic-team-reception.jpg" width="1152" height="864" alt="${esc(labels.receptionPhoto)}" fetchpriority="high">
+            <img src="${base}assets/photos/clinic-team-white.jpg" width="1152" height="864" alt="${esc(labels.receptionPhoto)}" fetchpriority="high">
           </div>
           <div class="visit-copy">
             <div><h2>${esc(d.visitTitle)}</h2><p>${esc(d.visitText)}</p></div>
