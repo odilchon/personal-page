@@ -71,9 +71,8 @@
       "Ultrasound, EKG, vision testing and audiometry."
     ],
     [
-      "Laboratory tests on site",
-      "On-site testing with our partner laboratory, Express Plus. MercyMed patients can ask about a 30% discount on lab tests.",
-      "Discount terms awaiting clinic confirmation"
+      "Tests at partner labs",
+      "MercyMed passes a 30% discount on partner lab tests on to patients. Ask reception which labs and tests qualify."
     ],
     [
       "Birth preparation",
@@ -114,7 +113,7 @@
   "ctaTitle": "Your family. One place for care.",
   "ctaText": "Begin with a consultation. Reception can guide you to the right member of our team.",
   "footer": "Evidence-based care for the whole family.",
-  "privacy": "Classroom prototype. No patient data, forms, payments, analytics or medical-record access.",
+  "privacy": "Classroom prototype. Your preferences stay in the draft until you open WhatsApp.",
   "faqTitle": "Before your visit",
   "faq": [
     [
@@ -132,65 +131,86 @@
   ],
   "team": [
     {
-      "name": "MAHABAT ALIEVA",
+      "name": "Mahabat Alieva",
       "role": "Director / Doula",
       "bio": null,
-      "photo": "assets/photos/mahabat-alieva.jpg"
+      "photo": "assets/photos/mahabat-alieva.jpg",
+      "bookable": false,
+      "id": "mahabat-alieva",
+      "searchTerms": "MAHABAT ALIEVA Махабат Алиева doula birth preparation доула роды подготовка төрөт"
     },
     {
-      "name": "JONATHAN WILLIAMS",
+      "name": "Jonathan Williams",
       "role": "Chief doctor / Pediatrics",
       "bio": null,
-      "photo": "assets/photos/jonathan-williams.jpg"
+      "photo": "assets/photos/jonathan-williams.jpg",
+      "id": "jonathan-williams",
+      "searchTerms": "JONATHAN WILLIAMS Джонатан Уильямс pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр"
     },
     {
-      "name": "IRINA PAK",
+      "name": "Irina Pak",
       "role": "Pediatrics / Family medicine",
       "bio": null,
-      "photo": "assets/photos/irina-pak.jpg"
+      "photo": "assets/photos/irina-pak.jpg",
+      "id": "irina-pak",
+      "searchTerms": "IRINA PAK Ирина Пак pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр family doctor adults семейный врач семья үй-бүлө"
     },
     {
-      "name": "NASYIKAT DONONBAEVA",
+      "name": "Nasyikat Dononbaeva",
       "role": "Internal medicine / Pulmonology",
       "bio": null,
-      "photo": "assets/photos/nasyikat-dononbaeva.jpg"
+      "photo": "assets/photos/nasyikat-dononbaeva.jpg",
+      "id": "nasyikat-dononbaeva",
+      "searchTerms": "NASYIKAT DONONBAEVA Насыкат Дононбаева lungs breathing lung doctor легкие лёгкие дыхание өпкө дем алуу"
     },
     {
-      "name": "NABAT GASIMOVA",
+      "name": "Nabat Gasimova",
       "role": "Pediatric / Intensivist",
       "bio": null,
-      "photo": "assets/photos/nabat-gasimova.jpg"
+      "photo": "assets/photos/nabat-gasimova.jpg",
+      "id": "nabat-gasimova",
+      "searchTerms": "NABAT GASIMOVA Набат Гасымова pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр"
     },
     {
-      "name": "NANCY YAU",
+      "name": "Nancy Yau",
       "role": "Pediatrics",
       "bio": null,
-      "photo": "assets/photos/nancy-yau.jpg"
+      "photo": "assets/photos/nancy-yau.jpg",
+      "id": "nancy-yau",
+      "searchTerms": "NANCY YAU Нэнси Яу pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр"
     },
     {
-      "name": "LUKAS MEYER-LANDHOLT",
+      "name": "Lukas Meyer-Landholt",
       "role": "Pediatrics / Oncology",
       "bio": null,
-      "photo": "assets/photos/lukas-meyer-landholt.jpg"
+      "photo": "assets/photos/lukas-meyer-landholt.jpg",
+      "id": "lukas-meyer-landholt",
+      "searchTerms": "LUKAS MEYER-LANDHOLT Лукас Мейер-Ландхольт pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр oncology oncologist онколог онкология"
     },
     {
-      "name": "MADISON SMITH",
+      "name": "Madison Smith",
       "role": "Physical therapist",
       "bio": null,
-      "photo": "assets/photos/madison-smith.jpg"
+      "photo": "assets/photos/madison-smith.jpg",
+      "id": "madison-smith",
+      "searchTerms": "MADISON SMITH Мэдисон Смит physical therapy physiotherapy физиотерапия реабилитация кыймыл"
     },
     {
-      "name": "SIMBAT SADYRBAEVA",
+      "name": "Simbat Sadyrbaeva",
       "role": "Gynecology",
       "bio": null,
-      "photo": "assets/photos/simbat-sadyrbaeva.jpg"
+      "photo": "assets/photos/simbat-sadyrbaeva.jpg",
+      "id": "simbat-sadyrbaeva",
+      "searchTerms": "SIMBAT SADYRBAEVA Симбат Садырбаева gynecologist гинеколог аялдар"
     },
     {
-      "name": "NARGIZA ISLAMOVA",
+      "name": "Nargiza Islamova",
       "role": "Ultrasound",
       "bio": null,
       "photo": "assets/photos/ultrasound.jpg",
-      "photoAlt": "Ultrasound equipment"
+      "photoAlt": "Ultrasound equipment",
+      "id": "nargiza-islamova",
+      "searchTerms": "NARGIZA ISLAMOVA Наргиза Исламова ultrasound scan sonography УЗИ УЗД УДИ"
     }
   ],
   "promotion": null,
@@ -297,11 +317,38 @@
   ],
   "booking": {
     "title": "Book via WhatsApp",
-    "description": "This opens a chat with MercyMed reception. You can edit the draft and send it in WhatsApp.",
+    "description": "Choose your preferences, then open the draft in WhatsApp. Fill in the patient details there and send it when ready. Reception will confirm availability.",
     "previewLabel": "Message draft",
     "message": "Hello! I would like to book a consultation at MercyMed. Could you please let me know what times are available?",
     "open": "Open WhatsApp",
-    "callTitle": "Call the clinic",
-    "callDescription": "This button shows a call demonstration. The clinic’s number and WhatsApp link are on the Contact page."
-  }
+    "preferences": "Visit preferences (optional)",
+    "specialist": "Clinician",
+    "service": "Service",
+    "date": "Preferred date",
+    "time": "Preferred time",
+    "any": "No preference",
+    "times": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "question": "Ask a question on WhatsApp",
+    "questionMessage": "Hello! I have a question about MercyMed.",
+    "language": "Consultation language",
+    "patientTemplate": "Patient’s full name: …\nDate of birth: …\nContact number: …\nAdditional request (optional): …"
+  },
+  "staffSearch": {
+    "label": "Find a team member",
+    "placeholder": "Name or specialty",
+    "noResults": "No team members match. Try a name or a specialty listed on a profile.",
+    "book": "Book an appointment"
+  },
+  "instagramUpdates": "Clinic updates on Instagram",
+  "browse": [
+    "Browse the team",
+    "Previous profiles",
+    "Next profiles",
+    "Show clinic posts",
+    "Open Instagram"
+  ]
 }
