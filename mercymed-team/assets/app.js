@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=20');
+  const response = await fetch(base + 'content/' + lang + '.json?v=21');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -248,7 +248,6 @@
         </select></label>
         <p id="staff-status" role="status"></p>
       </div>
-      <p class="micro language-availability">${esc(labels.languageAvailability)}</p>
       ${staffNavigator()}
       </div>
       <div class="team-grid" id="staff-results">${d.team.map(person => `
@@ -258,7 +257,6 @@
           <div class="staff-copy">
             <h2>${esc(person.name)}</h2><p>${esc(person.role)}</p>
             <ul class="staff-tags" role="list">${person.specialties.map(key => `<li>${esc(specialties[key])}</li>`).join('')}</ul>
-            ${person.languages?.length ? `<p class="staff-languages">${globe} ${esc(person.languages.join(' · '))}</p>` : ''}
             ${person.bio ? `<p>${esc(person.bio)}</p>` : ''}
             ${person.bookable === false ? '' : book(d.staffSearch.book, '', { staff: person.name })}
           </div>
