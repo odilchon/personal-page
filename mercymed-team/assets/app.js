@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=18');
+  const response = await fetch(base + 'content/' + lang + '.json?v=19');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -69,24 +69,37 @@
   </svg>`;
   const icons = {
     family: '<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-16a3 3 0 0 1 0 6m1 4a4 4 0 0 1 3 4v2"/>',
-    pediatric: '<circle cx="12" cy="12" r="8"/><path d="M9 14a4 4 0 0 0 6 0m-6-4h.01M15 10h.01M10 4c-1 3 2 4 3 2"/>',
     heart: '<path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 4 0 8 8 15 8-7 12-11 8-15Z"/>',
-    lungs: '<path d="M11 3v9m2-9v9m-3 2V9c0-4-2-4-4-1-2 3-3 6-3 9 0 3 2 3 4 2 2-1 3-2 3-5Zm4 0V9c0-4 2-4 4-1 2 3 3 6 3 9 0 3-2 3-4 2-2-1-3-2-3-5Z"/>',
     shield: '<path d="M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6l-8-3Zm-4 9 3 3 5-6"/>',
     file: '<path d="M13 3H6v18h12V8l-5-5Zm0 0v5h5M9 12h6m-6 4h6"/>',
-    drop: '<path d="M12 3c-2 4-6 7-6 12a6 6 0 0 0 12 0c0-5-4-8-6-12Z"/>',
-    move: '<circle cx="12" cy="5" r="2"/><path d="m4 9 8 2 8-2m-8 2v4m0 0-4 6m4-6 4 6"/>',
-    pulse: '<path d="M2 12h5l3-8 4 16 3-8h5"/>',
-    lab: '<path d="M9 3h6m-5 0v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 16h10"/>',
     pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     phone: '<path d="m7 3 4 5-2 2c1 2 3 4 5 5l2-2 5 4-1 3c-8 3-19-8-17-16l4-1Z"/>',
     email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    menu: '<path d="M4 8h16M4 16h16"/>',
+    next: '<path d="m9 5 7 7-7 7"/>',
+    down: '<path d="m5 9 7 7 7-7"/>',
     chat: '<path d="M20 11a8 8 0 0 1-12 7l-4 2 1-5a8 8 0 1 1 15-4Zm-12 0h.01m4 0h.01m4 0h.01"/>'
   };
   const pictogram = name => lineIcon(icons[name]);
-  const serviceIcons = ['family','pediatric','heart','lungs','shield','file','drop','move'];
-  const extraIcons = ['pulse','lab','heart'];
+  // Original MercyMed symbols share folded corners, two-tone inlays and rounded terminals.
+  const serviceMarks = {
+    family: '<path class="mark-tint" d="M5 19 20 7l15 12v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/><path d="m4 19 16-13 16 13M11 32v-3c0-2 2-4 4-4h10c2 0 4 2 4 4v3"/><circle cx="16" cy="20" r="2.5"/><circle cx="24" cy="20" r="2.5" class="mark-sun"/>',
+    growth: '<path class="mark-tint" d="M5 23a2 2 0 0 1 2-2h10v12H7a2 2 0 0 1-2-2Zm12-8h10v18H17Z"/><path d="M5 33h30M8 22h9v11m0-17h10v17m0-21h7v21M8 16l9-7 6 2 9-6"/><circle cx="32" cy="5" r="2" class="mark-sun"/>',
+    bloom: '<path class="mark-tint" d="M20 34C8 32 5 26 7 19c6 0 11 4 13 10 2-6 7-10 13-10 2 7-1 13-13 15Z"/><path d="M20 34c-7-1-13-6-13-14 7 0 12 5 13 11 1-6 6-11 13-11 0 8-6 13-13 14Zm0-8c-6-4-7-12 0-18 7 6 6 14 0 18Z"/><circle cx="20" cy="13" r="2" class="mark-sun"/>',
+    breath: '<path class="mark-tint" d="M9 12c9 0 9 9 13 9h9c4 0 5 4 1 5H21C12 26 11 17 9 17Z"/><path d="M5 19h6c3 0 4 1 6 4 2 3 4 4 7 4h7a4 4 0 0 0 0-8h-2M9 12h9c3 0 4-1 5-3s4-3 7-1c2 2 1 6-2 6h-2M9 31h8"/><circle cx="8" cy="12" r="2" class="mark-sun"/>',
+    checkup: '<path class="mark-tint" d="M8 8h21a3 3 0 0 1 3 3v14l-8 8H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z"/><path d="M5 14h27m-5-7v4M11 7v4M5 30V11a3 3 0 0 1 3-3h21a3 3 0 0 1 3 3v7M5 30a3 3 0 0 0 3 3h10"/><circle cx="28" cy="28" r="7" class="mark-sun"/><path d="m25 28 2 2 4-4"/>',
+    document: '<path class="mark-tint" d="M9 9h18l6 6v17H9Z"/><path d="M6 28V8a2 2 0 0 1 2-2h16m-12 4h15l6 6v17a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Zm15 0v6h6M15 20h7m-7 5h6"/><path class="mark-sun" d="m27 23 3 2v4l-3 2-3-2v-4Z"/>',
+    cells: '<path class="mark-tint" d="m9 14 7-4 7 4v9l-7 4-7-4Z"/><path d="m9 14 7-4 7 4v9l-7 4-7-4Zm14 3 5-3 6 3v7l-6 3-5-3Zm-7 10v5l5 3 5-3v-4"/><circle cx="16" cy="18.5" r="2.7" class="mark-sun"/><circle cx="28.5" cy="20.5" r="1.3" class="mark-tint"/>',
+    mobility: '<path class="mark-tint" d="m7 26 9-13 9 5-9 13Z"/><path d="m7 26 10-12 8 4m-8-4 4 9 10 5m-10-5-5 8H7M25 9a12 12 0 0 1 9 10m-5-3 5 3 2-5"/><circle cx="17" cy="14" r="3" class="mark-sun"/><path d="M31 28h4"/>',
+    imaging: '<path class="mark-tint" d="M5 9a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/><path d="M5 9a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Zm10 26h10M12 22a12 12 0 0 1 16 0m-13 3a7 7 0 0 1 10 0"/><circle cx="20" cy="15" r="2.6" class="mark-sun"/>',
+    samples: '<path class="mark-tint" d="M8 21h24v12H8Z"/><path d="M8 21h24v12H8ZM5 21h30M11 8h7m4 0h7m-16 0v17m4-17v17m7-17v17m4-17v17M10 33h20"/><path class="mark-sun" d="M13 17h4v8h-4Z"/>',
+    cradle: '<path class="mark-tint" d="M5 19c4 0 7 2 11 5h8c4-3 7-5 11-5-1 9-6 15-15 15S6 28 5 19Z"/><path d="M5 19c4 0 7 2 11 5h8c4-3 7-5 11-5-1 9-6 15-15 15S6 28 5 19Zm6 13 3 3h12l3-3M16 15h-3m14 0h-3m-4-8v3"/><circle cx="20" cy="17" r="3" class="mark-sun"/>'
+  };
+  const serviceIcon = name => `<svg class="service-symbol" viewBox="0 0 40 40" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${serviceMarks[name]}</svg>`;
+  const serviceIcons = ['family', 'growth', 'bloom', 'breath', 'checkup', 'document', 'cells', 'mobility'];
+  const extraIcons = ['imaging', 'samples', 'cradle'];
   const instagram = 'https://www.instagram.com/mercymed.kg/';
   const profiles = [
     ['Instagram', instagram, instagramIcon],
@@ -108,9 +121,9 @@
   const desktopLinks = navItems.map(([target, label]) => {
     if (target !== 'team' && target !== 'services') return navLink(target, label);
     const shortcuts = target === 'team'
-      ? d.team.map(person => `<a href="${url('team#' + person.id)}"><img alt="" src="${base + esc(person.photo)}" width="32" height="32">${esc(person.name)}</a>`)
+      ? d.team.map(person => `<a href="${url('team#' + person.id)}"><img loading="lazy" alt="" src="${base + esc(person.photo)}" width="36" height="36">${esc(person.name)}</a>`)
       : d.services.map(([name], i) =>
-        `<a href="${url('services#service-' + (i + 1))}">${pictogram(serviceIcons[i])}<span>${esc(name)}</span></a>`);
+        `<a href="${url('services#service-' + (i + 1))}">${serviceIcon(serviceIcons[i])}<span>${esc(name)}</span></a>`);
     return `<div class="nav-group">
       <a ${current(target)} href="${url(target)}" aria-expanded="false" aria-controls="nav-${target}">${esc(label)}</a>
       <div class="nav-panel" id="nav-${target}" hidden>${shortcuts.join('')}</div></div>`;
@@ -127,7 +140,7 @@
       </nav>
       <nav class="languages" aria-label="${esc(d.languagesLabel)}">${languages}</nav>
       <div class="header-book">${book(d.headerBookLabel)}</div>
-      <button type="button" class="menu-button" aria-label="${esc(d.menu)}" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-label">${esc(d.menu)}</span> <span aria-hidden="true">☰</span></button>
+      <button type="button" class="menu-button" aria-label="${esc(d.menu)}" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-label">${esc(d.menu)}</span> ${pictogram('menu')}</button>
     </div>
     <nav id="mobile-nav" hidden aria-label="${esc(d.menu)}">
       ${mainLinks}
@@ -135,7 +148,7 @@
   document.body.insertAdjacentHTML('beforeend', `
     <div class="bottom-dock">
       <div class="discount-strip">
-        ${pictogram('lab')} <span>${esc(labels.labStrip)}</span>
+        ${serviceIcon('samples')} <span>${esc(labels.labStrip)}</span>
         <a href="${url('services#lab-discount')}">${esc(labels.details)}</a>
         <button type="button" class="dismiss-discount" aria-label="${esc(d.close)}">×</button>
       </div>
@@ -155,21 +168,25 @@
       <p class="lead">${esc(copy)}</p>
     </section>`;
   const cards = (items, kind) => `
-    <div class="cards">${items.map(([title, copy, status], index) => `
-      <article class="card" id="${kind}-${index + 1}">
-        <span class="service-mark">${pictogram((kind === 'service' ? serviceIcons : extraIcons)[index])}</span>
+    <div class="cards care-grid">${items.map(([title, copy, status], index) => `
+      <article class="card care-card" id="${kind}-${index + 1}">
+        <span class="service-mark">${serviceIcon((kind === 'service' ? serviceIcons : extraIcons)[index])}</span>
         <h3>${esc(title)}</h3><p>${esc(copy)}</p>
         ${status ? `<span class="pending">${esc(status)}</span>` : ''}
         ${book(d.staffSearch.book, '', { service: title })}
       </article>`).join('')}</div>`;
   const labDiscount = () => `
     <section class="lab-discount" id="lab-discount">
-      <span class="lab-amount" aria-hidden="true">−30%</span>
-      <div>
-        <h2>${pictogram('lab')}${esc(labels.labTitle)}</h2><p>${esc(labels.labCopy)}</p>
+      <div class="lab-art" aria-hidden="true">
+        <div class="lab-orbit"></div>
+        <span class="lab-emblem">${serviceIcon('samples')}</span>
+        <span class="lab-amount">−30<span>%</span></span>
+      </div>
+      <div class="lab-copy">
+        <h2 aria-label="${esc(labels.labTitle)}">${esc(labels.labHeadline)}</h2><p>${esc(labels.labCopy)}</p>
         ${page === 'services'
-          ? book(labels.labBook, '', { service: d.additional[1][0] })
-          : link(labels.details, 'services#lab-discount')}
+          ? book(labels.labBook, pictogram('next'), { service: d.additional[1][0] })
+          : `<a class="button lab-link" href="${url('services#lab-discount')}">${esc(labels.details)} ${pictogram('next')}</a>`}
       </div>
     </section>`;
   const cta = () => `
@@ -181,7 +198,8 @@
       <h2>${esc(d.programsTitle)}</h2>
       <div class="cards">${programPages.map(([target, item]) => `
         <article class="card program-card">
-          <h3><a href="${url('about#' + target)}">${esc(item.name)} ${arrow}</a></h3>
+          <span class="icon-tile">${pictogram(target === 'partners' ? 'family' : 'file')}</span>
+          <h3><a href="${url('about#' + target)}">${esc(item.name)} ${pictogram('next')}</a></h3>
           <p>${esc(item.summary)}</p>
         </article>`).join('')}</div>
     </section>`;
@@ -222,7 +240,7 @@
   };
   const teamSection = () => `
     <section class="team-section" aria-label="${esc(d.nav[3])}">
-      ${staffNavigator()}
+      <div class="team-directory">
       <div class="team-search">
         <label>${esc(d.staffSearch.label)}<input id="staff-search" type="search" aria-controls="staff-results" placeholder="${esc(d.staffSearch.placeholder)}"></label>
         <label>${esc(labels.specialty)}<select id="staff-specialty" aria-controls="staff-results"><option value="">${esc(labels.allSpecialties)}</option>
@@ -231,6 +249,8 @@
         <p id="staff-status" role="status"></p>
       </div>
       <p class="micro language-availability">${esc(labels.languageAvailability)}</p>
+      ${staffNavigator()}
+      </div>
       <div class="team-grid" id="staff-results">${d.team.map(person => `
         <article class="staff-card" tabindex="-1" id="${esc(person.id)}">
           <img class="staff-photo" loading="lazy" width="400" height="400"
@@ -249,17 +269,11 @@
   if (page === 'index') {
     body = `
       <section class="hero">
-        <div>
+        <div class="hero-copy">
           <p class="eyebrow">${esc(d.eyebrow)}</p>
           <h1>${esc(d.hero[0])} <span>${esc(d.hero[1])}</span></h1>
           <p class="lead">${esc(d.intro)}</p>
-          <div class="actions">
-            ${book()}${ask()}
-          </div>
-          <div class="hero-directions">
-            ${link(d.contactDetails.directions, 'contact')}
-            <a class="text-link" href="${callUrl}">${clinicPhone}</a>
-          </div>
+          <div class="actions">${book(d.book, pictogram('next'))}${ask('button hero-question')}</div>
         </div>
         <aside class="visit-card">
           <div class="visit-photo">
@@ -267,15 +281,15 @@
             <a href="https://www.instagram.com/reel/DeRCSpiRqd6/" aria-label="${esc(labels.photoSource)}">${instagramIcon}</a>
           </div>
           <div class="visit-copy">
-            <h2>${esc(d.visitTitle)}</h2>
-            <p>${esc(d.visitText)}</p>
-            <a class="text-link" href="#before-your-visit">${esc(d.visitLink)} <span aria-hidden="true">↓</span></a>
+            <div><h2>${esc(d.visitTitle)}</h2><p>${esc(d.visitText)}</p></div>
+            <a href="#before-your-visit" class="visit-jump" aria-label="${esc(d.visitLink)}">${pictogram('next')}</a>
           </div>
         </aside>
-      </section>
-      <section class="principles" aria-label="${esc(d.aboutTitle)}">
-        ${d.principles.map(([, title, copy]) => `
-          <article><h2>${esc(title)}</h2><p>${esc(copy)}</p></article>`).join('')}
+        <div class="hero-details">
+          <a href="${url('contact')}">${pictogram('pin')}<span><small>${esc(d.contactDetails.addressLabel)}</small><strong>${esc(d.contactDetails.street)}</strong></span></a>
+          <a href="${callUrl}">${pictogram('phone')}<span><small>${esc(d.contactDetails.phoneLabel)}</small><strong>${clinicPhone}</strong></span></a>
+          <a href="#consultation-languages">${globe}<span><small>${esc(labels.international)}</small><strong>${esc(d.languageTitle)}</strong></span></a>
+        </div>
       </section>
       <section class="section service-preview">
         <div class="section-heading"><h2>${esc(d.servicesTitle)}</h2>${link(d.allServices, 'services')}</div>
@@ -284,16 +298,21 @@
           const extra = index >= d.services.length;
           const item = extra ? index - d.services.length : index;
           const target = extra ? 'services#additional-' : 'services#service-';
-          return `<a href="${url(target + (item + 1))}"><span class="service-mark">${pictogram((extra ? extraIcons : serviceIcons)[item])}</span><span>${esc(title)}</span></a>`;
+          return `<a href="${url(target + (item + 1))}"><span class="service-mark">${serviceIcon((extra ? extraIcons : serviceIcons)[item])}</span><strong>${esc(title)}</strong><span class="service-jump">${pictogram('next')}</span></a>`;
         }).join('')}</div>
       </section>
       ${labDiscount()}
+      <section class="principles" aria-label="${esc(d.aboutTitle)}">
+        ${d.principles.map(([, title, copy], index) => `
+          <article><span class="icon-tile">${pictogram(['heart','shield','family'][index])}</span>
+            <h2>${esc(title)}</h2><p>${esc(copy)}</p></article>`).join('')}
+      </section>
       ${programGrid()}
       ${languagesInfo()}
       <section id="before-your-visit" class="section faq">
         <h2>${esc(d.faqTitle)}</h2>
-        ${d.faq.map(([question, answer]) => `
-          <details><summary>${esc(question)}<span aria-hidden="true">+</span></summary><p>${esc(answer)}</p></details>`).join('')}
+        <div class="faq-list">${d.faq.map(([question, answer]) => `
+          <details><summary>${esc(question)}${pictogram('down')}</summary><p>${esc(answer)}</p></details>`).join('')}</div>
       </section>
       <section class="section clinic-news">
         <div class="section-heading"><h2>${esc(d.instagramUpdates)}</h2>
@@ -359,7 +378,7 @@
     body = `
       ${intro(d.contactTitle, d.contactIntro)}
       <div class="contact-grid">
-        <div>
+        <div class="contact-column">
           <div class="contact-methods">
             <div class="contact-method"><span class="icon-tile">${pictogram('phone')}</span>
               <div class="phone-line"><a href="${callUrl}">${clinicPhone}</a>
@@ -457,10 +476,16 @@
   const { booking } = d;
   const option = value => `<option>${esc(value)}</option>`;
   dialog.innerHTML = `
-    <button type="button" class="dialog-x" aria-label="${esc(d.close)}">×</button>
-    <h2 id="dialog-title" tabindex="-1" autofocus>${esc(booking.title)}</h2><p id="dialog-desc">${esc(booking.description)}</p>
-    <fieldset class="booking-fields">
-      <legend>${esc(booking.preferences)}</legend>
+    <header class="booking-header">
+      <span class="icon-tile">${whatsappIcon}</span>
+      <h2 id="dialog-title" tabindex="-1" autofocus>${esc(booking.title)}</h2>
+      <p id="dialog-desc">${esc(booking.description)}</p>
+      <button type="button" class="dialog-x" aria-label="${esc(d.close)}">×</button>
+    </header>
+    <div class="booking-content">
+    <details class="booking-options">
+      <summary>${esc(booking.preferences)} ${pictogram('down')}</summary>
+      <fieldset class="booking-fields" aria-label="${esc(booking.preferences)}">
       <label>${esc(booking.specialist)}<select id="booking-staff"><option value="">${esc(booking.any)}</option>
         ${d.team.filter(person => person.bookable !== false).map(person => option(person.name)).join('')}</select></label>
       <label>${esc(booking.service)}<select id="booking-service"><option value="">${esc(booking.any)}</option>
@@ -470,17 +495,20 @@
       <label>${esc(booking.date)}<input id="booking-date" type="date"></label>
       <label>${esc(booking.time)}<select id="booking-time"><option value="">${esc(booking.any)}</option>
         ${booking.times.map(option).join('')}</select></label>
-    </fieldset>
+      </fieldset>
+    </details>
     <div id="message">
       <div class="draft-heading"><label for="booking-draft">${esc(booking.previewLabel)}</label>
         <button type="button" class="draft-reset" hidden>${esc(labels.reset)}</button></div>
       <p class="micro" id="draft-help">${esc(labels.previewHelp)}</p>
       <textarea id="booking-draft" rows="7" aria-describedby="draft-help" autocomplete="off"></textarea>
     </div>
+    </div>
     <div class="dialog-actions">
       <button type="button" class="button secondary dialog-close" >${esc(d.close)}</button>
       <a class="button primary booking-button" href="${whatsapp(booking.message)}" id="open-whatsapp">${whatsappIcon} ${esc(booking.open)}</a>
     </div>`;
+  const bookingOptions = dialog.querySelector('.booking-options');
   const staffChoice = dialog.querySelector('#booking-staff');
   const serviceChoice = dialog.querySelector('#booking-service');
   const dateChoice = dialog.querySelector('#booking-date');
@@ -528,7 +556,11 @@
     preview.focus();
   });
   whatsappButton.addEventListener('click', event => {
-    if (!dateChoice.reportValidity()) event.preventDefault();
+    if (!dateChoice.validity.valid) {
+      event.preventDefault();
+      bookingOptions.open = true;
+      dateChoice.reportValidity();
+    }
     if (!preview.value.trim()) { event.preventDefault(); preview.focus(); }
   });
 
@@ -640,7 +672,9 @@
       serviceChoice.value = control.dataset.service;
       updateDraft({ reset: true });
       pocket.open = false;
+      bookingOptions.open = !matchMedia('(max-width: 760px)').matches;
       dialog.showModal();
+      dialog.querySelector('.booking-content').scrollTop = 0;
     }
   });
   dialog.querySelectorAll('.dialog-close,.dialog-x').forEach(control =>
@@ -668,31 +702,6 @@
   highlightDestination();
   window.addEventListener('hashchange', highlightDestination);
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver((entries, observer) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        observer.unobserve(target);
-        if (!reducedMotion.matches) {
-          target.animate([
-            { opacity: .64, transform: 'translateY(12px)' },
-            { opacity: 1, transform: 'none' }
-          ], { duration: 420, easing: 'ease-out' });
-        }
-      }
-    }, { rootMargin: '0px 0px -18px' });
-    const revealTargets = [
-      '.principles > article', '.programs .card', '.quick-services', '.faq details',
-      '.about-care', '.timeline > article', '.partner-section .program-topics li',
-      '#education .program-topics li', '.program-contact', '.language-block', '.staff-card',
-      '.contact-booking', '.contact-profiles', '.lab-discount', '.feature', '.cta'
-    ];
-    document.querySelectorAll(revealTargets.join(', '))
-      .forEach(element => {
-        if (element.getBoundingClientRect().top >= innerHeight - 18) reveal.observe(element);
-      });
-  }
 })().catch(error => {
   console.error(error);
 });
