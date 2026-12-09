@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=17');
+  const response = await fetch(base + 'content/' + lang + '.json?v=18');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -9,7 +9,13 @@
   const clinicDigits = clinicPhone.replace(/\D/g, '');
   const whatsapp = message => 'https://wa.me/' + clinicDigits + '?text=' + encodeURIComponent(message);
   const callUrl = 'tel:+' + clinicDigits;
-  const mapUrl = 'https://yandex.com/maps/org/mercy_med/215676724008/';
+  const email = 'medicalcenter@mercymed.kg';
+  const gis = 'https://2gis.kg/bishkek/firm/70000001080819179';
+  const locationPin = '42.859336,74.681352';
+  const googleMaps = 'https://www.google.com/maps/dir/?api=1&destination=' + locationPin;
+  const googleEmbed = 'https://maps.google.com/maps?q=' + locationPin + '&z=16&output=embed';
+  const schedule = 'https://www.instagram.com/stories/highlights/18079422320184884/';
+  const labels = d.labels;
   const consultationLanguages = [
     ['ky', 'Кыргызча'], ['ru', 'Русский'], ['en', 'English'],
     ['zh', '中文'], ['de', 'Deutsch'], ['fr', 'Français']
@@ -61,13 +67,36 @@
     <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>
     <circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none"/>
   </svg>`;
+  const icons = {
+    family: '<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-16a3 3 0 0 1 0 6m1 4a4 4 0 0 1 3 4v2"/>',
+    pediatric: '<circle cx="12" cy="12" r="8"/><path d="M9 14a4 4 0 0 0 6 0m-6-4h.01M15 10h.01M10 4c-1 3 2 4 3 2"/>',
+    heart: '<path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-4 4 0 8 8 15 8-7 12-11 8-15Z"/>',
+    lungs: '<path d="M11 3v9m2-9v9m-3 2V9c0-4-2-4-4-1-2 3-3 6-3 9 0 3 2 3 4 2 2-1 3-2 3-5Zm4 0V9c0-4 2-4 4-1 2 3 3 6 3 9 0 3-2 3-4 2-2-1-3-2-3-5Z"/>',
+    shield: '<path d="M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6l-8-3Zm-4 9 3 3 5-6"/>',
+    file: '<path d="M13 3H6v18h12V8l-5-5Zm0 0v5h5M9 12h6m-6 4h6"/>',
+    drop: '<path d="M12 3c-2 4-6 7-6 12a6 6 0 0 0 12 0c0-5-4-8-6-12Z"/>',
+    move: '<circle cx="12" cy="5" r="2"/><path d="m4 9 8 2 8-2m-8 2v4m0 0-4 6m4-6 4 6"/>',
+    pulse: '<path d="M2 12h5l3-8 4 16 3-8h5"/>',
+    lab: '<path d="M9 3h6m-5 0v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 16h10"/>',
+    pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    phone: '<path d="m7 3 4 5-2 2c1 2 3 4 5 5l2-2 5 4-1 3c-8 3-19-8-17-16l4-1Z"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+    chat: '<path d="M20 11a8 8 0 0 1-12 7l-4 2 1-5a8 8 0 1 1 15-4Zm-12 0h.01m4 0h.01m4 0h.01"/>'
+  };
+  const pictogram = name => lineIcon(icons[name]);
+  const serviceIcons = ['family','pediatric','heart','lungs','shield','file','drop','move'];
+  const extraIcons = ['pulse','lab','heart'];
   const instagram = 'https://www.instagram.com/mercymed.kg/';
   const profiles = [
     ['Instagram', instagram, instagramIcon],
+    ['2GIS', gis, pictogram('pin')],
     ['O-Doctor', 'https://odoctor.kg/clinics/bishkek/mercymed',
       `<img class="brand-icon" src="${base}assets/odoctor.png" width="20" height="20" alt="">`]
   ];
   const call = (style = 'button secondary') => `<a class="${style}" href="${callUrl}">${esc(d.call)}</a>`;
+  const ask = (style = 'button secondary') =>
+    `<a class="${style}" href="${whatsapp(d.booking.questionMessage)}">${whatsappIcon} ${esc(d.booking.question)}</a>`;
   const book = (label = d.book, icon = arrow, { staff = '', service = '' } = {}) =>
     `<button type="button" class="button primary booking-button" data-action="book" data-staff="${esc(staff)}" data-service="${esc(service)}" aria-haspopup="dialog">${esc(label)} ${icon}</button>`;
   const link = (label, target, style = 'text-link') =>
@@ -80,14 +109,15 @@
     if (target !== 'team' && target !== 'services') return navLink(target, label);
     const shortcuts = target === 'team'
       ? d.team.map(person => `<a href="${url('team#' + person.id)}"><img alt="" src="${base + esc(person.photo)}" width="32" height="32">${esc(person.name)}</a>`)
-      : d.services.map(([name], i) => link(name, 'services#service-' + (i + 1)));
-    return `<div class="nav-group">${navLink(target, label)}
-      <button type="button" class="nav-toggle" aria-label="${esc(label)}" aria-expanded="false" aria-controls="nav-${target}">⌄</button>
+      : d.services.map(([name], i) =>
+        `<a href="${url('services#service-' + (i + 1))}">${pictogram(serviceIcons[i])}<span>${esc(name)}</span></a>`);
+    return `<div class="nav-group">
+      <a ${current(target)} href="${url(target)}" aria-expanded="false" aria-controls="nav-${target}">${esc(label)}</a>
       <div class="nav-panel" id="nav-${target}" hidden>${shortcuts.join('')}</div></div>`;
   }).join('');
-  const languages = [['ru', '🇷🇺', 'Русский', 'RU'], ['ky', '🇰🇬', 'Кыргызча', 'KG'], ['en', '🇬🇧', 'English', 'EN']].map(([language, flag, name, code]) => `
+  const languages = [['ru', 'ru', 'Русский', 'RU'], ['ky', 'kg', 'Кыргызча', 'KG'], ['en', 'gb', 'English', 'EN']].map(([language, flag, name, code]) => `
     <a lang="${language}" hreflang="${language}" ${language === lang ? 'aria-current="true"' : ''}
-      aria-label="${name}" data-locale="${language}" href="${url(page, language)}"><span aria-hidden="true">${flag} ${code}</span></a>`).join('');
+      aria-label="${name}" data-locale="${language}" href="${url(page, language)}"><img src="${base}assets/flags/${flag}.svg" alt="" width="21" height="15"><span aria-hidden="true">${code}</span></a>`).join('');
 
   document.querySelector('#site-header').innerHTML = `
     <div class="header-inner">
@@ -103,7 +133,20 @@
       ${mainLinks}
     </nav>`;
   document.body.insertAdjacentHTML('beforeend', `
-    <div class="mobile-actions">${book()}${call()}</div>`);
+    <div class="bottom-dock">
+      <div class="discount-strip">
+        ${pictogram('lab')} <span>${esc(labels.labStrip)}</span>
+        <a href="${url('services#lab-discount')}">${esc(labels.details)}</a>
+        <button type="button" class="dismiss-discount" aria-label="${esc(d.close)}">×</button>
+      </div>
+      <div class="dock-actions">
+        <div class="mobile-actions">${book(d.headerBookLabel ?? d.book, '')}${call()}</div>
+        <details class="contact-pocket">
+          <summary>${pictogram('chat')}${esc(labels.contact)}</summary>
+          <div class="contact-popover">${book(d.book, '')}${ask()}${call()}</div>
+        </details>
+      </div>
+    </div>`);
 
   const intro = (title, copy) => `
     <section class="page-intro">
@@ -114,10 +157,21 @@
   const cards = (items, kind) => `
     <div class="cards">${items.map(([title, copy, status], index) => `
       <article class="card" id="${kind}-${index + 1}">
+        <span class="service-mark">${pictogram((kind === 'service' ? serviceIcons : extraIcons)[index])}</span>
         <h3>${esc(title)}</h3><p>${esc(copy)}</p>
         ${status ? `<span class="pending">${esc(status)}</span>` : ''}
         ${book(d.staffSearch.book, '', { service: title })}
       </article>`).join('')}</div>`;
+  const labDiscount = () => `
+    <section class="lab-discount" id="lab-discount">
+      <span class="lab-amount" aria-hidden="true">−30%</span>
+      <div>
+        <h2>${pictogram('lab')}${esc(labels.labTitle)}</h2><p>${esc(labels.labCopy)}</p>
+        ${page === 'services'
+          ? book(labels.labBook, '', { service: d.additional[1][0] })
+          : link(labels.details, 'services#lab-discount')}
+      </div>
+    </section>`;
   const cta = () => `
     <section class="cta">
       <div><h2>${esc(d.ctaTitle)}</h2><p>${esc(d.ctaText)}</p></div>${book()}
@@ -132,7 +186,7 @@
         </article>`).join('')}</div>
     </section>`;
   const languagesInfo = () => `
-    <section class="language-block">
+    <section class="language-block" id="consultation-languages">
       <div class="language-intro"><span class="icon-tile">${globe}</span>
         <div><h2>${esc(d.languageTitle)}</h2><p>${esc(d.languages)}</p></div>
       </div>
@@ -160,20 +214,32 @@
         <img src="${base + esc(person.photo)}" alt="" width="54" height="54">
         <span>${esc(person.name)}</span></a>`).join('')}</div>
     </nav>`;
+  const specialties = {
+    family: d.services[0][0], pediatric: d.services[1][0], gynecology: d.services[2][0],
+    lung: d.services[3][0], oncology: labels.oncology, physio: labels.physio,
+    doula: d.additional[2][0], ultrasound: d.team[9].role, internal: labels.internal,
+    intensive: { ru: 'Детская интенсивная терапия', ky: 'Балдардын интенсивдүү терапиясы', en: 'Pediatric intensive care' }[lang]
+  };
   const teamSection = () => `
     <section class="team-section" aria-label="${esc(d.nav[3])}">
       ${staffNavigator()}
       <div class="team-search">
-        <label for="staff-search">${esc(d.staffSearch.label)}</label>
-        <input id="staff-search" type="search" aria-controls="staff-results" placeholder="${esc(d.staffSearch.placeholder)}">
+        <label>${esc(d.staffSearch.label)}<input id="staff-search" type="search" aria-controls="staff-results" placeholder="${esc(d.staffSearch.placeholder)}"></label>
+        <label>${esc(labels.specialty)}<select id="staff-specialty" aria-controls="staff-results"><option value="">${esc(labels.allSpecialties)}</option>
+          ${Object.entries(specialties).map(([key, title]) => `<option value="${key}">${esc(title)}</option>`).join('')}
+        </select></label>
         <p id="staff-status" role="status"></p>
       </div>
+      <p class="micro language-availability">${esc(labels.languageAvailability)}</p>
       <div class="team-grid" id="staff-results">${d.team.map(person => `
         <article class="staff-card" tabindex="-1" id="${esc(person.id)}">
           <img class="staff-photo" loading="lazy" width="400" height="400"
             src="${base + esc(person.photo)}" alt="${esc(person.photoAlt ?? person.name)}">
           <div class="staff-copy">
-            <h2>${esc(person.name)}</h2><p>${esc(person.role)}</p>${person.bio ? `<p>${esc(person.bio)}</p>` : ''}
+            <h2>${esc(person.name)}</h2><p>${esc(person.role)}</p>
+            <ul class="staff-tags" role="list">${person.specialties.map(key => `<li>${esc(specialties[key])}</li>`).join('')}</ul>
+            ${person.languages?.length ? `<p class="staff-languages">${globe} ${esc(person.languages.join(' · '))}</p>` : ''}
+            ${person.bio ? `<p>${esc(person.bio)}</p>` : ''}
             ${person.bookable === false ? '' : book(d.staffSearch.book, '', { staff: person.name })}
           </div>
         </article>`).join('')}</div>
@@ -181,7 +247,6 @@
 
   let body;
   if (page === 'index') {
-    const chiefDoctor = d.team.find(person => person.photo.endsWith('/jonathan-williams.jpg'));
     body = `
       <section class="hero">
         <div>
@@ -189,7 +254,7 @@
           <h1>${esc(d.hero[0])} <span>${esc(d.hero[1])}</span></h1>
           <p class="lead">${esc(d.intro)}</p>
           <div class="actions">
-            ${book()}${link(d.explore, 'services', 'button secondary')}
+            ${book()}${ask()}
           </div>
           <div class="hero-directions">
             ${link(d.contactDetails.directions, 'contact')}
@@ -197,7 +262,10 @@
           </div>
         </div>
         <aside class="visit-card">
-          <img src="${base + esc(chiefDoctor.photo)}" width="421" height="421" alt="${esc(chiefDoctor.name)}" fetchpriority="high">
+          <div class="visit-photo">
+            <img src="${base}assets/photos/clinic-reception.jpg" width="941" height="1672" alt="${esc(labels.receptionPhoto)}" fetchpriority="high">
+            <a href="https://www.instagram.com/reel/DeRCSpiRqd6/" aria-label="${esc(labels.photoSource)}">${instagramIcon}</a>
+          </div>
           <div class="visit-copy">
             <h2>${esc(d.visitTitle)}</h2>
             <p>${esc(d.visitText)}</p>
@@ -212,9 +280,14 @@
       <section class="section service-preview">
         <div class="section-heading"><h2>${esc(d.servicesTitle)}</h2>${link(d.allServices, 'services')}</div>
         <p class="section-desc">${esc(d.servicesIntro)}</p>
-        <div class="quick-services">${d.services.slice(0, 4).map(([title], index) =>
-          link(title, 'services#service-' + (index + 1))).join('')}</div>
+        <div class="quick-services">${[...d.services, ...d.additional].map(([title], index) => {
+          const extra = index >= d.services.length;
+          const item = extra ? index - d.services.length : index;
+          const target = extra ? 'services#additional-' : 'services#service-';
+          return `<a href="${url(target + (item + 1))}"><span class="service-mark">${pictogram((extra ? extraIcons : serviceIcons)[item])}</span><span>${esc(title)}</span></a>`;
+        }).join('')}</div>
       </section>
+      ${labDiscount()}
       ${programGrid()}
       ${languagesInfo()}
       <section id="before-your-visit" class="section faq">
@@ -225,7 +298,9 @@
       <section class="section clinic-news">
         <div class="section-heading"><h2>${esc(d.instagramUpdates)}</h2>
           <a class="text-link instagram-updates" href="${instagram}">${instagramIcon} @mercymed.kg ${arrow}</a></div>
-        <details id="clinic-posts"><summary>${esc(d.browse[3])}</summary></details>
+        <div class="news-grid">${['p/Db7ozcnDPQ9', 'reel/DdqBF-ms0l8', 'reel/DdK9E1_MuC_'].map((post, index) => `
+          <article><a href="https://www.instagram.com/${post}/">${instagramIcon} ${esc(labels.posts[index])}</a>
+            <details data-post="${post}"><summary>${esc(d.browse[3])}</summary></details></article>`).join('')}</div>
       </section>
       ${cta()}`;
   } else if (page === 'about') {
@@ -272,7 +347,7 @@
     body = `${intro(d.nav[3], d.teamIntro)}${teamSection()}${cta()}`;
   } else if (page === 'services') {
     body = `
-      ${intro(d.servicesTitle, d.servicesIntro)}${cards(d.services, 'service')}${languagesInfo()}
+      ${intro(d.servicesTitle, d.servicesIntro)}${cards(d.services, 'service')}${labDiscount()}${languagesInfo()}
       <section class="section"><h2>${esc(d.additionalTitle)}</h2>${cards(d.additional, 'additional')}</section>
       <section class="feature" id="organisations">
         <div><h2>${esc(corporate.name)}</h2><p>${esc(corporate.summary)}</p></div>
@@ -285,28 +360,36 @@
       ${intro(d.contactTitle, d.contactIntro)}
       <div class="contact-grid">
         <div>
-          <dl class="contact-facts">
-            <div><dt>${esc(c.addressLabel)}</dt><dd>${esc(c.street)}<br><span class="micro">${esc(c.addressNote)}</span></dd></div>
-            <div><dt>${esc(c.phoneLabel)}</dt><dd>
-              <div class="phone-line"><a class="text-link" href="${callUrl}">${clinicPhone}</a>
+          <div class="contact-methods">
+            <div class="contact-method"><span class="icon-tile">${pictogram('phone')}</span>
+              <div class="phone-line"><a href="${callUrl}">${clinicPhone}</a>
                 <button type="button" class="button secondary copy-phone" data-action="copy-phone">${esc(c.copy)}</button>
+                <span class="micro" id="copy-status" role="status"></span>
               </div>
-              <span class="micro" id="copy-status" role="status"></span>
-            </dd></div>
-            <div><dt>${esc(d.hoursTitle)}</dt><dd>${esc(d.hours)}</dd></div>
-          </dl>
+            </div>
+            <a class="contact-method" href="mailto:${email}"><span class="icon-tile">${pictogram('email')}</span><span>${email}</span></a>
+            <a class="contact-method" href="${whatsapp(d.booking.questionMessage)}"><span class="icon-tile">${whatsappIcon}</span><span>${esc(d.booking.question)}</span></a>
+            <a class="contact-method" href="${instagram}"><span class="icon-tile">${instagramIcon}</span><span>@mercymed.kg</span></a>
+          </div>
+          <section class="clinic-hours">
+            <h2>${pictogram('clock')} ${esc(d.hoursTitle)}</h2><p>${esc(d.hours)}</p>
+            <a class="text-link" href="${schedule}">${esc(labels.schedule)} ${arrow}</a>
+          </section>
           <section class="contact-booking">
             <h2>${esc(c.bookingTitle)}</h2><p>${esc(c.bookingNote)}</p>
             <div class="actions">${book(d.book, whatsappIcon)}${call()}</div>
-            <a class="text-link general-question" href="${whatsapp(d.booking.questionMessage)}">${esc(d.booking.question)} ${arrow}</a>
           </section>
         </div>
         <div>
-          <a class="map-card" href="${mapUrl}">
-            <span class="map-pin" aria-hidden="true"></span>
-            <strong>${esc(c.mapLink)} ${arrow}</strong>
-            <span>${esc(c.street)}</span>
-          </a>
+          <section class="contact-map">
+            <h2>${pictogram('pin')} ${esc(c.mapLink)}</h2>
+            <p>${esc(c.street)} <span class="micro">${esc(c.addressNote)}</span></p>
+            <iframe title="${esc(c.mapLink)}" loading="lazy" src="${googleEmbed}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="actions">
+              <a class="button secondary" href="${googleMaps}">${esc(labels.maps)} ${arrow}</a>
+              <a class="button secondary" href="${gis}">${esc(labels.gis)} ${arrow}</a>
+            </div>
+          </section>
           <section class="contact-profiles">
             <h2>${esc(d.socialTitle)}</h2>
             <div class="socials">${profiles.map(([label, href, icon]) =>
@@ -316,28 +399,58 @@
       </div>`;
   }
 
-  document.querySelector('#content').innerHTML =
-    (d.promotion ? `<aside class="promotion">${esc(d.promotion)}</aside>` : '') + body;
+  document.querySelector('#content').innerHTML = body;
   document.querySelector('#site-footer').innerHTML = `
     <div class="footer-grid">
       <div class="footer-brand">${logo}<p>${esc(d.footer)}</p></div>
       <nav aria-label="${esc(d.footerNav)}">
-        <div>${navItems.slice(0, 3).map(([target, label]) => navLink(target, label)).join('')}</div>
-        <div>${navItems.slice(3).map(([target, label]) => navLink(target, label)).join('')}</div>
+        <h2>${esc(labels.pages)}</h2>${mainLinks}
+        <a href="${url('services#consultation-languages')}">${esc(labels.international)}</a>
+        <a href="${url('about#corporate')}">${esc(labels.organizations)}</a>
+        ${book(d.book, '')}
       </nav>
-      <div><p>${esc(d.contactDetails.street)}</p><p>${esc(d.hoursTitle)} · ${esc(d.hours)}</p>
-        ${call('text-link')}</div>
+      <div class="footer-contact"><h2>${esc(d.nav[4])}</h2>
+        <a href="${callUrl}">${clinicPhone}</a><a href="mailto:${email}">${email}</a>
+        <a href="${googleMaps}">${esc(d.contactDetails.street)}</a>
+        <a href="${schedule}">${esc(d.hoursTitle)}</a></div>
+      <div><h2>${esc(labels.findUs)}</h2>${profiles.map(([label, href, icon]) =>
+        `<a class="footer-profile" href="${href}">${icon} ${label}</a>`).join('')}</div>
     </div>
     <div class="footer-bottom"><span>© 2026 MercyMed · COM360</span><p>${esc(d.privacy)}</p></div>`;
 
-  const posts = document.querySelector('#clinic-posts');
-  posts?.addEventListener('toggle', () => {
-    if (!posts.open || posts.querySelector('iframe')) return;
+  document.querySelectorAll('[data-post]').forEach(post => post.addEventListener('toggle', () => {
+    if (!post.open || post.querySelector('iframe')) return;
     const frame = document.createElement('iframe');
-    frame.title = d.instagramUpdates;
-    frame.src = instagram + 'embed/';
+    frame.title = post.previousElementSibling.textContent.trim();
+    frame.src = 'https://www.instagram.com/' + post.dataset.post + '/embed/';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    posts.append(frame);
+    post.append(frame);
+  }));
+
+  const dock = document.querySelector('.bottom-dock');
+  const pocket = dock.querySelector('.contact-pocket');
+  const strip = dock.querySelector('.discount-strip');
+  try { strip.hidden = sessionStorage.getItem('mercy-discount-dismissed') === 'true'; } catch {}
+  dock.querySelector('.dismiss-discount').addEventListener('click', () => {
+    strip.hidden = true;
+    try { sessionStorage.setItem('mercy-discount-dismissed', 'true'); } catch {}
+    pocket.querySelector('summary').focus({ preventScroll: true });
+  });
+  strip.querySelector('a').addEventListener('click', () => {
+    if (page === 'services' && location.hash === '#lab-discount') {
+      document.getElementById('lab-discount').scrollIntoView({ block: 'start' });
+    }
+  });
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--dock-space', dock.offsetHeight + 'px');
+  }).observe(dock);
+  document.addEventListener('click', event => {
+    if (!pocket.contains(event.target)) pocket.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !pocket.open) return;
+    pocket.open = false;
+    pocket.querySelector('summary').focus();
   });
 
   const dialog = document.querySelector('dialog');
@@ -358,7 +471,12 @@
       <label>${esc(booking.time)}<select id="booking-time"><option value="">${esc(booking.any)}</option>
         ${booking.times.map(option).join('')}</select></label>
     </fieldset>
-    <div id="message"><strong>${esc(booking.previewLabel)}</strong><p>${esc(booking.message)}</p></div>
+    <div id="message">
+      <div class="draft-heading"><label for="booking-draft">${esc(booking.previewLabel)}</label>
+        <button type="button" class="draft-reset" hidden>${esc(labels.reset)}</button></div>
+      <p class="micro" id="draft-help">${esc(labels.previewHelp)}</p>
+      <textarea id="booking-draft" rows="7" aria-describedby="draft-help" autocomplete="off"></textarea>
+    </div>
     <div class="dialog-actions">
       <button type="button" class="button secondary dialog-close" >${esc(d.close)}</button>
       <a class="button primary booking-button" href="${whatsapp(booking.message)}" id="open-whatsapp">${whatsappIcon} ${esc(booking.open)}</a>
@@ -366,7 +484,8 @@
   const staffChoice = dialog.querySelector('#booking-staff');
   const serviceChoice = dialog.querySelector('#booking-service');
   const dateChoice = dialog.querySelector('#booking-date');
-  const preview = dialog.querySelector('#message p');
+  const preview = dialog.querySelector('#booking-draft');
+  const resetDraft = dialog.querySelector('.draft-reset');
   const whatsappButton = dialog.querySelector('#open-whatsapp');
   const today = new Date();
   today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -376,21 +495,46 @@
     [booking.language, dialog.querySelector('#booking-language')], [booking.date, dateChoice], [booking.time, dialog.querySelector('#booking-time')]
   ];
 
-  function updateDraft() {
+  let lastGenerated = '';
+  let lastDetails = '';
+  function updateDraft({ reset = false } = {}) {
     const details = bookingChoices
       .filter(([, field]) => field.value && field.validity.valid)
-      .map(([label, field]) => `${label}: ${field.value}`);
-    const message = [booking.message, ...details, booking.patientTemplate].join('\n');
-    preview.textContent = message;
-    whatsappButton.href = whatsapp(message);
+      .map(([label, field]) => `\n${label}: ${field.value}`).join('');
+    const message = booking.message + details + '\n' + booking.patientTemplate;
+    if (reset || preview.value === lastGenerated) {
+      preview.value = message;
+    } else if (lastDetails && preview.value.includes(lastDetails)) {
+      preview.value = preview.value.replace(lastDetails, details);
+    } else if (details && details !== lastDetails) {
+      if (!lastDetails && preview.value.startsWith(booking.message)) {
+        preview.value = booking.message + details + preview.value.slice(booking.message.length);
+      } else if (!lastDetails) {
+        preview.value = preview.value.trimEnd() + details;
+      }
+    }
+    lastDetails = details;
+    lastGenerated = message;
+    syncDraftLink();
   }
-  dialog.querySelector('.booking-fields').addEventListener('input', updateDraft);
+  function syncDraftLink() {
+    whatsappButton.href = whatsapp(preview.value);
+    resetDraft.hidden = preview.value === lastGenerated;
+  }
+  dialog.querySelector('.booking-fields').addEventListener('input', () => updateDraft());
+  preview.addEventListener('input', syncDraftLink);
+  resetDraft.addEventListener('click', () => {
+    updateDraft({ reset: true });
+    preview.focus();
+  });
   whatsappButton.addEventListener('click', event => {
     if (!dateChoice.reportValidity()) event.preventDefault();
+    if (!preview.value.trim()) { event.preventDefault(); preview.focus(); }
   });
 
   const search = document.querySelector('#staff-search');
   if (search) {
+    const filter = document.querySelector('#staff-specialty');
     const entries = [...document.querySelectorAll('.staff-card')];
     const status = document.querySelector('#staff-status');
     const track = document.querySelector('#staff-track');
@@ -409,41 +553,58 @@
       const anchor = event.target.closest('a');
       if (!anchor) return;
       search.value = '';
-      search.dispatchEvent(new Event('input'));
+      filter.value = '';
+      updateStaff();
       document.getElementById(anchor.hash.slice(1)).focus({ preventScroll: true });
     });
-    search.addEventListener('input', () => {
+    function updateStaff() {
       const terms = search.value.toLocaleLowerCase(lang).trim().split(/\s+/).filter(Boolean);
       for (const [index, entry] of entries.entries()) {
-        const { name, role, bio, searchTerms } = d.team[index];
-        const profile = [name, role, bio, searchTerms].join(' ').toLocaleLowerCase(lang);
-        entry.hidden = !terms.every(term => profile.includes(term));
+        const { name, role, bio, searchTerms, specialties: tags } = d.team[index];
+        const profile = [name, role, bio, searchTerms, ...tags.map(tag => specialties[tag])].join(' ').toLocaleLowerCase(lang);
+        entry.hidden = (!!filter.value && !tags.includes(filter.value)) || !terms.every(term => profile.includes(term));
       }
       status.textContent = entries.every(entry => entry.hidden) ? d.staffSearch.noResults : '';
-    });
+    }
+    search.addEventListener('input', updateStaff);
+    filter.addEventListener('change', updateStaff);
   }
-  const navToggles = [...document.querySelectorAll('.nav-toggle')];
-  function closePanels(except) {
-    for (const button of navToggles) {
-      if (button === except) continue;
-      button.setAttribute('aria-expanded', 'false');
-      button.nextElementSibling.hidden = true;
+  const groups = [...document.querySelectorAll('.nav-group')];
+  function showPanel(openGroup = null) {
+    for (const group of groups) {
+      const open = group === openGroup;
+      group.firstElementChild.setAttribute('aria-expanded', String(open));
+      group.lastElementChild.hidden = !open;
     }
   }
-  navToggles.forEach(button => button.addEventListener('click', () => {
-    const open = button.nextElementSibling.hidden;
-    closePanels();
-    button.nextElementSibling.hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-  }));
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.nav-toggle')) closePanels();
+  for (const group of groups) {
+    const trigger = group.firstElementChild;
+    group.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showPanel(group);
+    });
+    group.addEventListener('pointerleave', () => {
+      if (!group.contains(document.activeElement) || !document.activeElement.matches(':focus-visible')) showPanel();
+    });
+    trigger.addEventListener('focus', () => {
+      if (trigger.matches(':focus-visible')) showPanel(group);
+    });
+    group.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' && event.target === trigger) {
+        event.preventDefault();
+        showPanel(group);
+        group.lastElementChild.querySelector('a').focus();
+      } else if (event.key === 'Escape' && !group.lastElementChild.hidden) {
+        event.preventDefault();
+        trigger.focus();
+        showPanel();
+      }
+    });
+  }
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.nav-group')) showPanel();
   });
-  document.addEventListener('focusin', event => closePanels(event.target.closest('.nav-group')?.querySelector('button')));
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    const active = navToggles.find(button => !button.nextElementSibling.hidden);
-    if (active) { closePanels(); active.focus(); }
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('.nav-group')) showPanel();
   });
   const menu = document.querySelector('.menu-button');
   const mobileNav = document.querySelector('#mobile-nav');
@@ -477,9 +638,10 @@
     if (action === 'book') {
       staffChoice.value = control.dataset.staff;
       serviceChoice.value = control.dataset.service;
+      updateDraft({ reset: true });
+      pocket.open = false;
+      dialog.showModal();
     }
-    updateDraft();
-    dialog.showModal();
   });
   dialog.querySelectorAll('.dialog-close,.dialog-x').forEach(control =>
     control.addEventListener('click', () => dialog.close())
@@ -524,7 +686,7 @@
       '.principles > article', '.programs .card', '.quick-services', '.faq details',
       '.about-care', '.timeline > article', '.partner-section .program-topics li',
       '#education .program-topics li', '.program-contact', '.language-block', '.staff-card',
-      '.contact-booking', '.contact-profiles', '.feature', '.cta'
+      '.contact-booking', '.contact-profiles', '.lab-discount', '.feature', '.cta'
     ];
     document.querySelectorAll(revealTargets.join(', '))
       .forEach(element => {
