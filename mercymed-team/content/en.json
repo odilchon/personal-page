@@ -41,50 +41,61 @@
   "services": [
     [
       "Family medicine",
-      "Consultations for adults, children, teenagers and pregnant patients."
+      "Consultations for adults, children, teenagers and pregnant patients.",
+      "family"
     ],
     [
       "Pediatrics",
-      "Consultations for children, including growth and development check-ups."
+      "Consultations for children, including growth and development check-ups.",
+      "pediatric"
     ],
     [
       "Gynecology",
-      "Gynecology consultations as part of care for the whole family."
+      "Gynecology consultations as part of care for the whole family.",
+      "gynecology"
     ],
     [
       "Pulmonology",
-      "Consultations for respiratory health."
+      "Consultations for respiratory health.",
+      "lung"
     ],
     [
       "Preventive check-ups",
-      "Growth and development, vision screening, EKG, anemia and diabetes screening, and laboratory tests."
+      "Growth and development, vision screening, EKG, anemia and diabetes screening, and laboratory tests.",
+      "checkups"
     ],
     [
       "Medical documents",
-      "Documents and certificates for school, flights, travel, employment and insurance. Confirm availability with the clinic."
+      "Documents and certificates for school, flights, travel, employment and insurance. Confirm availability with the clinic.",
+      "documents"
     ],
     [
       "Pediatric hematology and oncology",
-      "Consultations with Dr. Lukas Meyer for children, as listed by the clinic."
+      "Consultations with Dr. Lukas Meyer for children, as listed by the clinic.",
+      "oncology"
     ],
     [
       "Physiotherapy",
-      "Ask reception about an appointment with a physiotherapist."
+      "Ask reception about an appointment with a physiotherapist.",
+      "physio"
     ]
   ],
   "additionalTitle": "More care, in one place.",
   "additional": [
     [
       "Diagnostics",
-      "Ultrasound, EKG, vision testing and audiometry."
+      "Ultrasound, EKG, vision testing and audiometry.",
+      "diagnostics"
     ],
     [
       "Tests at partner labs",
-      "MercyMed passes a 30% discount on partner lab tests on to patients. Ask reception which labs and tests qualify."
+      "MercyMed passes a 30% discount on partner lab tests on to patients. Ask reception which labs and tests qualify.",
+      "lab-tests"
     ],
     [
       "Birth preparation",
-      "Birth-preparation courses with the clinic’s certified doula."
+      "Birth-preparation courses with the clinic’s certified doula.",
+      "doula"
     ]
   ],
   "languageTitle": "A conversation in your language.",
@@ -381,7 +392,7 @@
     "questionMessage": "Hello! I have a question about MercyMed.",
     "language": "Consultation language",
     "patientTemplate": "Patient’s full name:\nDate of birth:\nContact number:\nAdditional request (optional):",
-    "matchNote": "The list shows matching specialties. Reception will confirm clinician availability and general services. To choose another clinician or service, first select “No preference”."
+    "matchNote": "Reception will handle requests for this service."
   },
   "staffSearch": {
     "label": "Find a team member",
@@ -390,13 +401,6 @@
     "book": "Book an appointment"
   },
   "instagramUpdates": "Clinic updates on Instagram",
-  "browse": [
-    "Browse the team",
-    "Previous profiles",
-    "Next profiles",
-    "Show clinic posts",
-    "Open Instagram"
-  ],
   "labels": {
     "schedule": "View the clinic’s schedule",
     "maps": "Open Google Maps",
@@ -427,6 +431,7 @@
     ],
     "languageAvailability": "Ask reception which clinicians can see you in your preferred language.",
     "receptionPhoto": "MercyMed clinicians at the reception desk",
-    "labHeadline": "Lab tests through MercyMed"
+    "labHeadline": "Lab tests through MercyMed",
+    "ultrasound": "Ultrasound"
   }
 }

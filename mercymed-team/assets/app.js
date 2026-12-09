@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=22');
+  const response = await fetch(base + 'content/' + lang + '.json?v=23');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -168,12 +168,12 @@
       <p class="lead">${esc(copy)}</p>
     </section>`;
   const cards = (items, kind) => `
-    <div class="cards care-grid">${items.map(([title, copy, status], index) => `
+    <div class="cards care-grid">${items.map(([title, copy, serviceId, status], index) => `
       <article class="card care-card" id="${kind}-${index + 1}">
         <span class="service-mark">${serviceIcon((kind === 'service' ? serviceIcons : extraIcons)[index])}</span>
         <h3>${esc(title)}</h3><p>${esc(copy)}</p>
         ${status ? `<span class="pending">${esc(status)}</span>` : ''}
-        ${book(d.staffSearch.book, '', { service: title })}
+        ${book(d.staffSearch.book, '', { service: serviceId })}
       </article>`).join('')}</div>`;
   const labDiscount = () => `
     <section class="lab-discount" id="lab-discount">
@@ -185,7 +185,7 @@
       <div class="lab-copy">
         <h2 aria-label="${esc(labels.labTitle)}">${esc(labels.labHeadline)}</h2><p>${esc(labels.labCopy)}</p>
         ${page === 'services'
-          ? book(labels.labBook, pictogram('next'), { service: d.additional[1][0] })
+          ? book(labels.labBook, pictogram('next'), { service: 'lab-tests' })
           : `<a class="button lab-link" href="${url('services#lab-discount')}">${esc(labels.details)} ${pictogram('next')}</a>`}
       </div>
     </section>`;
@@ -222,20 +222,10 @@
     </section>`;
   const programContact = (label, copy) => `
     <div class="program-contact"><p>${esc(copy)}</p>${link(label, 'contact', 'button secondary')}</div>`;
-  const staffNavigator = () => `
-    <nav class="staff-picker" aria-label="${esc(d.browse[0])}">
-      <div class="section-heading"><h2>${esc(d.browse[0])}</h2><div class="picker-controls">
-        <button type="button" data-slide="-1" aria-controls="staff-track" aria-label="${esc(d.browse[1])}">←</button>
-        <button type="button" data-slide="1" aria-controls="staff-track" aria-label="${esc(d.browse[2])}">→</button>
-      </div></div>
-      <div id="staff-track">${d.team.map(person => `<a href="#${esc(person.id)}">
-        <img src="${base + esc(person.photo)}" alt="" width="54" height="54">
-        <span>${esc(person.name)}</span></a>`).join('')}</div>
-    </nav>`;
   const specialties = {
     family: d.services[0][0], pediatric: d.services[1][0], gynecology: d.services[2][0],
     lung: d.services[3][0], oncology: labels.oncology, physio: labels.physio,
-    doula: d.additional[2][0], ultrasound: d.team[9].role, internal: labels.internal,
+    doula: d.additional[2][0], ultrasound: labels.ultrasound, internal: labels.internal,
     intensive: { ru: 'Детская интенсивная терапия', ky: 'Балдардын интенсивдүү терапиясы', en: 'Pediatric intensive care' }[lang]
   };
   const teamSection = () => `
@@ -248,7 +238,6 @@
         </select></label>
         <p id="staff-status" role="status"></p>
       </div>
-      ${staffNavigator()}
       </div>
       <div class="team-grid" id="staff-results">${d.team.map(person => `
         <article class="staff-card" tabindex="-1" id="${esc(person.id)}">
@@ -258,7 +247,7 @@
             <h2>${esc(person.name)}</h2><p>${esc(person.role)}</p>
             <ul class="staff-tags" role="list">${person.specialties.map(key => `<li>${esc(specialties[key])}</li>`).join('')}</ul>
             ${person.bio ? `<p>${esc(person.bio)}</p>` : ''}
-            ${person.bookable === false ? '' : book(d.staffSearch.book, '', { staff: person.name })}
+            ${person.bookable === false ? '' : book(d.staffSearch.book, '', { staff: person.id })}
           </div>
         </article>`).join('')}</div>
     </section>`;
@@ -275,7 +264,7 @@
         </div>
         <aside class="visit-card">
           <div class="visit-photo">
-            <img src="${base}assets/photos/clinic-team.jpg" width="1152" height="864" alt="${esc(labels.receptionPhoto)}" fetchpriority="high">
+            <img src="${base}assets/photos/clinic-team-reception.jpg" width="1152" height="864" alt="${esc(labels.receptionPhoto)}" fetchpriority="high">
           </div>
           <div class="visit-copy">
             <div><h2>${esc(d.visitTitle)}</h2><p>${esc(d.visitText)}</p></div>
@@ -476,16 +465,14 @@
     <details class="booking-options">
       <summary>${esc(booking.preferences)} ${pictogram('down')}</summary>
       <fieldset class="booking-fields" aria-label="${esc(booking.preferences)}">
-      <label>${esc(booking.specialist)}<select id="booking-staff"><option value="">${esc(booking.any)}</option>
-        ${d.team.filter(person => person.bookable !== false).map(person => option(person.name)).join('')}</select></label>
-      <label>${esc(booking.service)}<select id="booking-service"><option value="">${esc(booking.any)}</option>
-        ${[...d.services, ...d.additional].map(([name]) => option(name)).join('')}</select></label>
+      <label>${esc(booking.specialist)}<select id="booking-staff"></select></label>
+      <label>${esc(booking.service)}<select id="booking-service"></select></label>
       <label>${esc(booking.language)}<select id="booking-language"><option value="">${esc(booking.any)}</option>
         ${consultationLanguages.map(([, name]) => option(name)).join('')}</select></label>
       <label>${esc(booking.date)}<input id="booking-date" type="date"></label>
       <label>${esc(booking.time)}<select id="booking-time"><option value="">${esc(booking.any)}</option>
         ${booking.times.map(option).join('')}</select></label>
-      <p class="matching-note">${esc(booking.matchNote)}</p>
+      <p class="matching-note" role="status" hidden>${esc(booking.matchNote)}</p>
       </fieldset>
     </details>
     <div id="message">
@@ -509,26 +496,27 @@
   const today = new Date();
   today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   dateChoice.min = today.toISOString().slice(0, 10);
-  // Broad services remain available for every clinician until the clinic confirms assignments.
-  const serviceSpecialties = ['family', 'pediatric', 'gynecology', 'lung', null, null, 'oncology', 'physio', null, null, 'doula'];
-  const allServices = [...d.services, ...d.additional];
+  const receptionServices = new Set(['checkups', 'documents', 'diagnostics', 'lab-tests']);
   const bookableStaff = d.team.filter(person => person.bookable !== false);
-  function compatible(person, serviceIndex) {
-    const specialty = serviceSpecialties[serviceIndex];
-    return !specialty || person.specialties.includes(specialty);
+  const bookableServices = [
+    ...[...d.services, ...d.additional].map(([name, , id]) => ({ id, name })),
+    { id: 'internal', name: specialties.internal },
+    { id: 'ultrasound', name: specialties.ultrasound }
+  ];
+  const matchingNote = dialog.querySelector('.matching-note');
+
+  function setOptions(select, items, selectedId) {
+    select.replaceChildren(new Option(booking.any, ''), ...items.map(item => new Option(item.name, item.id)));
+    select.value = items.some(item => item.id === selectedId) ? selectedId : '';
   }
-  function filterBookingOptions() {
-    const person = bookableStaff.find(item => item.name === staffChoice.value);
-    const serviceIndex = allServices.findIndex(([name]) => name === serviceChoice.value);
-    [...staffChoice.options].slice(1).forEach(option => {
-      const candidate = bookableStaff.find(item => item.name === option.value);
-      option.disabled = serviceIndex >= 0 && !compatible(candidate, serviceIndex);
-      option.hidden = option.disabled;
-    });
-    [...serviceChoice.options].slice(1).forEach((option, index) => {
-      option.disabled = !!person && !compatible(person, index);
-      option.hidden = option.disabled;
-    });
+
+  function filterBookingOptions(staffId, serviceId) {
+    const clinician = bookableStaff.find(person => person.id === staffId);
+    const staff = serviceId ? bookableStaff.filter(person => person.specialties.includes(serviceId)) : bookableStaff;
+    const services = clinician ? bookableServices.filter(service => clinician.specialties.includes(service.id)) : bookableServices;
+    setOptions(staffChoice, staff, staffId);
+    setOptions(serviceChoice, services, serviceId);
+    matchingNote.hidden = !receptionServices.has(serviceChoice.value);
   }
   const bookingChoices = [
     [booking.specialist, staffChoice], [booking.service, serviceChoice],
@@ -540,7 +528,7 @@
   function updateDraft({ reset = false } = {}) {
     const details = bookingChoices
       .filter(([, field]) => field.value && field.validity.valid)
-      .map(([label, field]) => `\n${label}: ${field.value}`).join('');
+      .map(([label, field]) => `\n${label}: ${field.selectedOptions?.[0]?.text ?? field.value}`).join('');
     const message = booking.message + details + '\n' + booking.patientTemplate;
     if (reset || preview.value === lastGenerated) {
       preview.value = message;
@@ -562,7 +550,9 @@
     resetDraft.hidden = preview.value === lastGenerated;
   }
   dialog.querySelector('.booking-fields').addEventListener('input', event => {
-    if (event.target === staffChoice || event.target === serviceChoice) filterBookingOptions();
+    if (event.target === staffChoice || event.target === serviceChoice) {
+      filterBookingOptions(staffChoice.value, serviceChoice.value);
+    }
     updateDraft();
   });
   preview.addEventListener('input', syncDraftLink);
@@ -584,26 +574,6 @@
     const filter = document.querySelector('#staff-specialty');
     const entries = [...document.querySelectorAll('.staff-card')];
     const status = document.querySelector('#staff-status');
-    const track = document.querySelector('#staff-track');
-    const controls = document.querySelectorAll('[data-slide]');
-    function syncArrows() {
-      controls[0].disabled = track.scrollLeft < 2;
-      controls[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-    }
-    controls.forEach(button => button.addEventListener('click', () => {
-      track.scrollBy({ left: Number(button.dataset.slide) * track.clientWidth * .8,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    }));
-    track.addEventListener('scroll', syncArrows, { passive: true });
-    new ResizeObserver(syncArrows).observe(track);
-    track.addEventListener('click', event => {
-      const anchor = event.target.closest('a');
-      if (!anchor) return;
-      search.value = '';
-      filter.value = '';
-      updateStaff();
-      document.getElementById(anchor.hash.slice(1)).focus({ preventScroll: true });
-    });
     function updateStaff() {
       const terms = search.value.toLocaleLowerCase(lang).trim().split(/\s+/).filter(Boolean);
       for (const [index, entry] of entries.entries()) {
@@ -683,9 +653,7 @@
       return;
     }
     if (action === 'book') {
-      staffChoice.value = control.dataset.staff;
-      serviceChoice.value = control.dataset.service;
-      filterBookingOptions();
+      filterBookingOptions(control.dataset.staff, control.dataset.service);
       updateDraft({ reset: true });
       pocket.open = false;
       bookingOptions.open = !matchMedia('(max-width: 760px)').matches;

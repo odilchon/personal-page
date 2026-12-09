@@ -133,8 +133,8 @@ main, footer { padding-inline: var(--edge); }
 .button span, .text-link span { flex: none; }
 .primary { color: var(--ink); background: var(--orange); }
 .primary:hover, .primary:active { box-shadow: inset 0 0 0 2px var(--ink); }
-.header-book .booking-button { background: var(--red); color: var(--white); }
-.header-book .booking-button:hover, .header-book .booking-button:active { background: #b7151c; box-shadow: none; }
+:is(.header-book, .mobile-actions) .booking-button { background: var(--red); color: var(--white); }
+:is(.header-book, .mobile-actions) .booking-button:is(:hover, :active) { background: #b7151c; box-shadow: none; }
 .contact-booking .booking-button { background: #18804b; color: var(--white); }
 .contact-booking .booking-button:hover, .contact-booking .booking-button:active { background: #12643a; box-shadow: none; }
 .secondary { border-color: var(--line); background: var(--white); }
@@ -544,19 +544,6 @@ dialog p { font-size: 16px; }
   .booking-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
-.staff-picker { margin-block: 0 24px; }
-.picker-controls { display: flex; gap: 8px; }
-.picker-controls button {
-  width: 44px; height: 44px; background: var(--white); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 50%; font-size: 20px;
-}
-.picker-controls button:disabled { opacity: .35; }
-#staff-track { display: flex; gap: 8px; overflow-x: auto; padding: 8px 3px; scroll-snap-type: x proximity; }
-#staff-track a {
-  flex: 0 0 104px; display: grid; justify-items: center; align-content: start; gap: 6px;
-  text-align: center; font-size: 14px; line-height: 1.35; scroll-snap-align: start;
-}
-#staff-track img { border-radius: 50%; object-fit: cover; }
 .staff-card.is-selected, .staff-card:target, .staff-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 .staff-card { scroll-margin-top: 100px; }
 .staff-card[hidden] { display: none; }
@@ -906,11 +893,6 @@ h3 { letter-spacing: -.028em; }
 .team-search { max-width: 790px; margin-bottom: 15px; }
 .team-search :is(input,select), .booking-fields :is(input,select) { background: var(--paper); border: 1px solid transparent; border-radius: 10px; }
 .team-search :is(input,select):focus-visible, .booking-fields :is(input,select):focus-visible { outline-offset: 1px; }
-.team-directory .staff-picker { padding: 14px 0 0; margin: 0; border-top: 1px solid var(--surface-line); }
-.team-directory h2 { font-size: clamp(18px, 2vw, 25px); }
-#staff-track a { padding: 6px 4px; border-radius: 10px; }
-#staff-track a:hover { background: var(--grey); }
-#staff-track img { width: 51px; height: 51px; }
 .staff-card { display: flex; flex-direction: column; align-self: stretch; }
 .staff-photo { aspect-ratio: 5 / 4; max-height: none; }
 .staff-copy { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: clamp(13px, 1.65vw, 22px); }
