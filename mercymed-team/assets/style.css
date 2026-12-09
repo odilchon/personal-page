@@ -1078,3 +1078,11 @@ h1 { letter-spacing: -.044em; }
 @media (min-width: 900px) {
   body { zoom: .9; }
 }
+
+/* Keep the portrait's original proportions at every screen width. */
+.about-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 414 / 438;
+  object-fit: contain;
+}
