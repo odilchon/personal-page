@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=21');
+  const response = await fetch(base + 'content/' + lang + '.json?v=22');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -485,6 +485,7 @@
       <label>${esc(booking.date)}<input id="booking-date" type="date"></label>
       <label>${esc(booking.time)}<select id="booking-time"><option value="">${esc(booking.any)}</option>
         ${booking.times.map(option).join('')}</select></label>
+      <p class="matching-note">${esc(booking.matchNote)}</p>
       </fieldset>
     </details>
     <div id="message">
@@ -508,6 +509,27 @@
   const today = new Date();
   today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   dateChoice.min = today.toISOString().slice(0, 10);
+  // Broad services remain available for every clinician until the clinic confirms assignments.
+  const serviceSpecialties = ['family', 'pediatric', 'gynecology', 'lung', null, null, 'oncology', 'physio', null, null, 'doula'];
+  const allServices = [...d.services, ...d.additional];
+  const bookableStaff = d.team.filter(person => person.bookable !== false);
+  function compatible(person, serviceIndex) {
+    const specialty = serviceSpecialties[serviceIndex];
+    return !specialty || person.specialties.includes(specialty);
+  }
+  function filterBookingOptions() {
+    const person = bookableStaff.find(item => item.name === staffChoice.value);
+    const serviceIndex = allServices.findIndex(([name]) => name === serviceChoice.value);
+    [...staffChoice.options].slice(1).forEach(option => {
+      const candidate = bookableStaff.find(item => item.name === option.value);
+      option.disabled = serviceIndex >= 0 && !compatible(candidate, serviceIndex);
+      option.hidden = option.disabled;
+    });
+    [...serviceChoice.options].slice(1).forEach((option, index) => {
+      option.disabled = !!person && !compatible(person, index);
+      option.hidden = option.disabled;
+    });
+  }
   const bookingChoices = [
     [booking.specialist, staffChoice], [booking.service, serviceChoice],
     [booking.language, dialog.querySelector('#booking-language')], [booking.date, dateChoice], [booking.time, dialog.querySelector('#booking-time')]
@@ -539,7 +561,10 @@
     whatsappButton.href = whatsapp(preview.value);
     resetDraft.hidden = preview.value === lastGenerated;
   }
-  dialog.querySelector('.booking-fields').addEventListener('input', () => updateDraft());
+  dialog.querySelector('.booking-fields').addEventListener('input', event => {
+    if (event.target === staffChoice || event.target === serviceChoice) filterBookingOptions();
+    updateDraft();
+  });
   preview.addEventListener('input', syncDraftLink);
   resetDraft.addEventListener('click', () => {
     updateDraft({ reset: true });
@@ -660,6 +685,7 @@
     if (action === 'book') {
       staffChoice.value = control.dataset.staff;
       serviceChoice.value = control.dataset.service;
+      filterBookingOptions();
       updateDraft({ reset: true });
       pocket.open = false;
       bookingOptions.open = !matchMedia('(max-width: 760px)').matches;

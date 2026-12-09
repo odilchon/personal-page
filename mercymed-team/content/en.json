@@ -380,7 +380,8 @@
     "question": "Ask a question on WhatsApp",
     "questionMessage": "Hello! I have a question about MercyMed.",
     "language": "Consultation language",
-    "patientTemplate": "Patient’s full name: …\nDate of birth: …\nContact number: …\nAdditional request (optional): …"
+    "patientTemplate": "Patient’s full name:\nDate of birth:\nContact number:\nAdditional request (optional):",
+    "matchNote": "The list shows matching specialties. Reception will confirm clinician availability and general services. To choose another clinician or service, first select “No preference”."
   },
   "staffSearch": {
     "label": "Find a team member",

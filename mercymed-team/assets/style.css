@@ -1086,3 +1086,4 @@ h1 { letter-spacing: -.044em; }
   aspect-ratio: 414 / 438;
   object-fit: contain;
 }
+.matching-note { grid-column: 1 / -1; color: var(--ink); font-size: .82rem; line-height: 1.4; margin: 4px 0 0; }
