@@ -412,7 +412,7 @@
     "labTitle": "30% off tests at partner labs",
     "labStrip": "30% off partner lab tests",
     "details": "Details",
-    "labCopy": "MercyMed works with three partner laboratories and passes their discount directly to patients. The clinic does not keep a share of the tests it recommends. Ask reception which tests and labs are included.",
+    "labCopy": "We pass the full discount from our three partner labs on to patients. MercyMed keeps no share. Ask reception which tests qualify.",
     "labBook": "Request a lab referral",
     "oncology": "Pediatric hematology and oncology",
     "physio": "Physiotherapy",
@@ -426,6 +426,7 @@
     ],
     "languageAvailability": "Ask reception which clinicians can see you in your preferred language.",
     "receptionPhoto": "MercyMed reception",
-    "photoSource": "MercyMed on Instagram"
+    "photoSource": "MercyMed on Instagram",
+    "labHeadline": "Lab tests through MercyMed"
   }
 }
