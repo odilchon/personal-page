@@ -76,7 +76,7 @@ img { max-width: 100%; }
   gap: clamp(10px, 1.2vw, 16px);
 }
 .logo { display: flex; flex: none; }
-.logo img, .footer-brand img { width: 154px; height: auto; }
+.logo img, .footer-brand img { width: 182px; height: auto; }
 .desktop-nav {
   display: flex;
   flex: 1;
@@ -158,7 +158,7 @@ main, footer { padding-inline: var(--edge); }
 }
 .hero h1 span { display: block; font-weight: 400; text-wrap: balance; }
 .hero .lead { margin-top: 22px; }
-.hero-directions { margin-top: 16px; }
+.hero-directions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-top: 14px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .visit-card {
   overflow: clip;
@@ -194,7 +194,8 @@ main, footer { padding-inline: var(--edge); }
   gap: 16px;
 }
 .section .cards { margin-top: 24px; }
-.service-preview .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.quick-services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 22px; margin-top: 16px; }
+.quick-services a { min-height: 44px; align-items: center; overflow-wrap: anywhere; }
 .card, .staff-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -352,6 +353,31 @@ main, footer { padding-inline: var(--edge); }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .staff-copy { padding: 16px; }
 .staff-copy h2 { font-size: 19px; overflow-wrap: anywhere; }
+.staff-card .booking-button, .cards .booking-button {
+  margin-top: 14px;
+  padding: 6px 9px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--warm);
+  border: 1px solid var(--line);
+}
+.team-search { margin-bottom: 22px; max-width: 460px; }
+.team-search label { display: block; margin-bottom: 6px; font-weight: 700; }
+.team-search input, .booking-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: var(--white);
+  color: var(--ink);
+}
+.team-search [role="status"]:empty { display: none; }
+.general-question, .instagram-updates { min-height: 44px; align-items: center; }
+.general-question { margin-top: 12px; }
 .staff-photo {
   display: block;
   width: 100%;
@@ -442,6 +468,7 @@ footer { padding-block: 30px; border-top: 1px solid var(--line); }
 dialog {
   width: min(570px, calc(100% - 24px));
   max-height: 85vh;
+  max-height: 88dvh;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 34px 22px 22px;
@@ -453,13 +480,25 @@ dialog p { font-size: 16px; }
 .dialog-x { position: absolute; inset: 4px 5px auto auto; width: 36px; height: 36px; border: 0; background: transparent; font-size: 24px; }
 #message { margin-top: 16px; padding: 14px; background: var(--grey); border-radius: 6px; }
 #message strong { font-size: 14px; }
-#message p { margin-top: 4px; }
+#message p { margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+.booking-fields {
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+.booking-fields legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+.booking-fields label { display: grid; gap: 3px; font-size: 0.875rem; }
+.booking-fields :is(select, input) { font-size: 1rem; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .promotion { margin-top: 12px; padding: 15px; background: var(--orange); }
 
 @media (min-width: 1121px) and (max-width: 1520px) {
   .header-inner { padding-inline: clamp(16px, 1.8vw, 26px); gap: 10px; }
-  .header-inner .logo img { width: 120px; }
+  .header-inner .logo img { width: 150px; }
   .desktop-nav { font-size: 14px; gap: 10px; }
 }
 
@@ -491,7 +530,7 @@ dialog p { font-size: 16px; }
 }
 
 @media (max-width: 1000px) {
-  .service-preview .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1fr 1.7fr; }
 }
@@ -500,7 +539,10 @@ dialog p { font-size: 16px; }
   html { scroll-padding-top: 90px; }
   body { font-size: 17px; padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
   .header-inner { gap: 8px; }
-  .logo img { width: clamp(92px, 22vw, 136px); }
+  .logo img { width: clamp(104px, 29vw, 152px); }
+  .languages { gap: 2px; }
+  .languages a { min-width: 38px; padding-inline: 2px; font-size: 12px; text-align: center; }
+  .languages a span { white-space: nowrap; }
   .header-book { display: none; }
   .mobile-actions {
     position: fixed;
@@ -518,8 +560,13 @@ dialog p { font-size: 16px; }
   .mobile-actions .secondary { flex: 0 1 43%; }
   .hero, .contact-grid, .about-hero, .about-care, .language-block,
   .partner-grid, .program-detail > .program-topics { grid-template-columns: 1fr; }
-  .hero { padding-block: 32px; }
-  .hero .plain { display: none; }
+  .hero { padding-block: 24px 32px; }
+  .hero h1 { line-height: 1.1; }
+  .hero .eyebrow { margin-bottom: 14px; }
+  .hero .lead { margin-top: 16px; }
+  .hero .actions .button { font-size: 14px; padding-inline: 12px; }
+  .hero-directions { gap: 2px 12px; margin-top: 8px; }
+  .hero-directions .text-link { font-size: 14px; }
   .visit-card img { height: clamp(180px, 40vw, 260px); }
   .section { padding-block: 30px; }
   .cards, .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -529,7 +576,7 @@ dialog p { font-size: 16px; }
 
 @media (max-width: 480px) {
   .menu-button { padding-inline: 6px; font-size: 14px; white-space: nowrap; }
-  .cards, .service-preview .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr; }
   .staff-card { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); align-items: start; }
   .staff-photo { aspect-ratio: 1; }
@@ -540,3 +587,41 @@ dialog p { font-size: 16px; }
   .contact-facts > div { grid-template-columns: 1fr; }
   .dialog-actions .button { flex: 1 0 100%; }
 }
+
+@media (max-width: 380px) {
+  .menu-label { display: none; }
+  .menu-button, .languages a { min-width: 44px; }
+  .booking-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+.staff-picker { margin-block: 0 24px; }
+.picker-controls { display: flex; gap: 8px; }
+.picker-controls button {
+  width: 44px; height: 44px; background: var(--white); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 50%; font-size: 20px;
+}
+.picker-controls button:disabled { opacity: .35; }
+#staff-track { display: flex; gap: 8px; overflow-x: auto; padding: 8px 3px; scroll-snap-type: x proximity; }
+#staff-track a {
+  flex: 0 0 104px; display: grid; justify-items: center; align-content: start; gap: 6px;
+  text-align: center; font-size: 14px; line-height: 1.35; scroll-snap-align: start;
+}
+#staff-track img { border-radius: 50%; object-fit: cover; }
+.staff-card.is-selected, .staff-card:target, .staff-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.staff-card { scroll-margin-top: 100px; }
+.staff-card[hidden] { display: none; }
+.clinic-news summary { cursor: pointer; padding-block: 12px; }
+.clinic-news iframe { display: block; width: min(100%, 560px); height: 450px; border: 1px solid var(--line); border-radius: var(--radius); }
+.nav-group { position: relative; display: flex; align-items: center; }
+.nav-group > a { white-space: nowrap; padding-block: 10px; border-bottom: 2px solid transparent; }
+.nav-group > a:is(:hover, [aria-current]) { border-color: var(--orange); }
+.nav-toggle { min-height: 44px; min-width: 28px; border: none; color: inherit; background: transparent; font-size: 18px; }
+.nav-panel {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding: 12px;
+  width: 410px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 18px #0001;
+}
+.nav-panel[hidden] { display: none; }
+.nav-panel a { display: flex; align-items: center; gap: 8px; padding: 6px; min-height: 44px; }
+.nav-panel a:hover { background: var(--warm); }
+.nav-panel img { border-radius: 50%; object-fit: cover; }

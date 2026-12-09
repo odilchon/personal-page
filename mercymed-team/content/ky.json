@@ -71,9 +71,8 @@
       "УЗИ, ЭКГ, көрүүнү текшерүү жана аудиометрия."
     ],
     [
-      "Жеринде лабораториялык анализдер",
-      "Express Plus өнөктөш лабораториясында жеринде анализ тапшырууга болот. MercyMed бейтаптары анализдерге 30% арзандатуунун шарттарын тактай алышат.",
-      "Арзандатуунун шарттары клиника тарабынан такталууда"
+      "Өнөктөш лабораториялардын анализдери",
+      "MercyMed өнөктөш лабораториялардагы анализдер үчүн 30% арзандатууну бейтаптарга берет. Арзандатуу кайсы лабораторияларга жана анализдерге тиешелүү экенин администратордон тактаңыз."
     ],
     [
       "Төрөткө даярдык",
@@ -114,7 +113,7 @@
   "ctaTitle": "Үй-бүлөңүзгө бир жерде кам көрүү.",
   "ctaText": "Дарыгердин кеңешинен баштаңыз. Администратор ылайыктуу адисти тандоого жардам берет.",
   "footer": "Бүт үй-бүлө үчүн далилдүү медицина.",
-  "privacy": "Окуу прототиби. Бейтаптардын маалыматы, формалар, төлөмдөр, аналитика жана медициналык карталарга кирүү жок.",
+  "privacy": "Окуу прототиби. WhatsApp ачылганга чейин каалоолоруңуз билдирүүнүн долбоорунда гана калат.",
   "faqTitle": "Келүүдөн мурун",
   "faq": [
     [
@@ -132,65 +131,86 @@
   ],
   "team": [
     {
-      "name": "MAHABAT ALIEVA",
+      "name": "Махабат Алиева",
       "role": "Директор / Доула",
       "bio": null,
-      "photo": "assets/photos/mahabat-alieva.jpg"
+      "photo": "assets/photos/mahabat-alieva.jpg",
+      "bookable": false,
+      "id": "mahabat-alieva",
+      "searchTerms": "MAHABAT ALIEVA Махабат Алиева doula birth preparation доула роды подготовка төрөт"
     },
     {
-      "name": "JONATHAN WILLIAMS",
+      "name": "Джонатан Уильямс",
       "role": "Башкы дарыгер / Педиатрия",
       "bio": null,
-      "photo": "assets/photos/jonathan-williams.jpg"
+      "photo": "assets/photos/jonathan-williams.jpg",
+      "id": "jonathan-williams",
+      "searchTerms": "JONATHAN WILLIAMS Джонатан Уильямс pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр"
     },
     {
-      "name": "IRINA PAK",
+      "name": "Ирина Пак",
       "role": "Педиатрия / Үй-бүлөлүк медицина",
       "bio": null,
-      "photo": "assets/photos/irina-pak.jpg"
+      "photo": "assets/photos/irina-pak.jpg",
+      "id": "irina-pak",
+      "searchTerms": "IRINA PAK Ирина Пак pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр family doctor adults семейный врач семья үй-бүлө"
     },
     {
-      "name": "NASYIKAT DONONBAEVA",
+      "name": "Насыкат Дононбаева",
       "role": "Ички оорулар / Пульмонология",
       "bio": null,
-      "photo": "assets/photos/nasyikat-dononbaeva.jpg"
+      "photo": "assets/photos/nasyikat-dononbaeva.jpg",
+      "id": "nasyikat-dononbaeva",
+      "searchTerms": "NASYIKAT DONONBAEVA Насыкат Дононбаева lungs breathing lung doctor легкие лёгкие дыхание өпкө дем алуу"
     },
     {
-      "name": "NABAT GASIMOVA",
+      "name": "Набат Гасымова",
       "role": "Педиатр / Интенсивдүү терапия",
       "bio": null,
-      "photo": "assets/photos/nabat-gasimova.jpg"
+      "photo": "assets/photos/nabat-gasimova.jpg",
+      "id": "nabat-gasimova",
+      "searchTerms": "NABAT GASIMOVA Набат Гасымова pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр"
     },
     {
-      "name": "NANCY YAU",
+      "name": "Нэнси Яу",
       "role": "Педиатрия",
       "bio": null,
-      "photo": "assets/photos/nancy-yau.jpg"
+      "photo": "assets/photos/nancy-yau.jpg",
+      "id": "nancy-yau",
+      "searchTerms": "NANCY YAU Нэнси Яу pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр"
     },
     {
-      "name": "LUKAS MEYER-LANDHOLT",
+      "name": "Лукас Мейер-Ландхольт",
       "role": "Педиатрия / Онкология",
       "bio": null,
-      "photo": "assets/photos/lukas-meyer-landholt.jpg"
+      "photo": "assets/photos/lukas-meyer-landholt.jpg",
+      "id": "lukas-meyer-landholt",
+      "searchTerms": "LUKAS MEYER-LANDHOLT Лукас Мейер-Ландхольт pediatrician paediatrician children child kids детский врач ребёнок ребенок балдар бала педиатр oncology oncologist онколог онкология"
     },
     {
-      "name": "MADISON SMITH",
+      "name": "Мэдисон Смит",
       "role": "Физиотерапевт",
       "bio": null,
-      "photo": "assets/photos/madison-smith.jpg"
+      "photo": "assets/photos/madison-smith.jpg",
+      "id": "madison-smith",
+      "searchTerms": "MADISON SMITH Мэдисон Смит physical therapy physiotherapy физиотерапия реабилитация кыймыл"
     },
     {
-      "name": "SIMBAT SADYRBAEVA",
+      "name": "Симбат Садырбаева",
       "role": "Гинекология",
       "bio": null,
-      "photo": "assets/photos/simbat-sadyrbaeva.jpg"
+      "photo": "assets/photos/simbat-sadyrbaeva.jpg",
+      "id": "simbat-sadyrbaeva",
+      "searchTerms": "SIMBAT SADYRBAEVA Симбат Садырбаева gynecologist гинеколог аялдар"
     },
     {
-      "name": "NARGIZA ISLAMOVA",
+      "name": "Наргиза Исламова",
       "role": "УЗИ",
       "bio": null,
       "photo": "assets/photos/ultrasound.jpg",
-      "photoAlt": "УЗИ аппараты"
+      "photoAlt": "УЗИ аппараты",
+      "id": "nargiza-islamova",
+      "searchTerms": "NARGIZA ISLAMOVA Наргиза Исламова ultrasound scan sonography УЗИ УЗД УДИ"
     }
   ],
   "promotion": null,
@@ -299,11 +319,38 @@
   ],
   "booking": {
     "title": "WhatsApp аркылуу жазылуу",
-    "description": "MercyMed администратору менен чат ачылат. Текстти өзгөртүп, билдирүүнү WhatsApp’тан өзүңүз жөнөтө аласыз.",
+    "description": "Каалоолоруңузду тандап, билдирүүнүн долбоорун WhatsApp аркылуу ачыңыз. Бейтаптын маалыматтарын ошол жерге жазып, билдирүүнү жөнөтүңүз. Каттоо бөлүмү кабыл алуу убактысын тактайт.",
     "previewLabel": "Билдирүүнүн үлгүсү",
     "message": "Саламатсызбы! MercyMed борборунан кеңеш алууга жазылгым келет. Кайсы убакыттар бош экенин айтып коёсузбу?",
     "open": "WhatsApp’ты ачуу",
-    "callTitle": "Клиникага чалуу",
-    "callDescription": "Бул баскыч чалуунун үлгүсүн көрсөтөт. Клиниканын номери жана WhatsApp шилтемеси «Байланыш» барагында бар."
-  }
+    "preferences": "Кабыл алуу боюнча каалоолор (милдеттүү эмес)",
+    "specialist": "Адис",
+    "service": "Кызмат",
+    "date": "Каалаган күн",
+    "time": "Ыңгайлуу убакыт",
+    "any": "Каалоо жок",
+    "times": [
+      "Эртең менен",
+      "Түштөн кийин",
+      "Кечинде"
+    ],
+    "question": "WhatsApp аркылуу суроо берүү",
+    "questionMessage": "Саламатсызбы! MercyMed боюнча суроом бар.",
+    "language": "Кеңеш берүү тили",
+    "patientTemplate": "Бейтаптын аты-жөнү: …\nТуулган күнү: …\nБайланыш телефону: …\nКошумча өтүнүч (кааласаңыз): …"
+  },
+  "staffSearch": {
+    "label": "Командадан издөө",
+    "placeholder": "Аты же адистиги",
+    "noResults": "Издөөгө дал келген адис табылган жок. Атын же карточкадагы адистигин жазып көрүңүз.",
+    "book": "Кабыл алууга жазылуу"
+  },
+  "instagramUpdates": "Клиниканын жаңылыктары Instagram’да",
+  "browse": [
+    "Адисти тандоо",
+    "Мурунку адистер",
+    "Кийинки адистер",
+    "Клиниканын жарыяларын көрсөтүү",
+    "Instagram баракчасын ачуу"
+  ]
 }
