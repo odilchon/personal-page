@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=19');
+  const response = await fetch(base + 'content/' + lang + '.json?v=20');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -82,19 +82,19 @@
     chat: '<path d="M20 11a8 8 0 0 1-12 7l-4 2 1-5a8 8 0 1 1 15-4Zm-12 0h.01m4 0h.01m4 0h.01"/>'
   };
   const pictogram = name => lineIcon(icons[name]);
-  // Original MercyMed symbols share folded corners, two-tone inlays and rounded terminals.
+  // Custom medical symbols in charcoal with amber details.
   const serviceMarks = {
-    family: '<path class="mark-tint" d="M5 19 20 7l15 12v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/><path d="m4 19 16-13 16 13M11 32v-3c0-2 2-4 4-4h10c2 0 4 2 4 4v3"/><circle cx="16" cy="20" r="2.5"/><circle cx="24" cy="20" r="2.5" class="mark-sun"/>',
-    growth: '<path class="mark-tint" d="M5 23a2 2 0 0 1 2-2h10v12H7a2 2 0 0 1-2-2Zm12-8h10v18H17Z"/><path d="M5 33h30M8 22h9v11m0-17h10v17m0-21h7v21M8 16l9-7 6 2 9-6"/><circle cx="32" cy="5" r="2" class="mark-sun"/>',
-    bloom: '<path class="mark-tint" d="M20 34C8 32 5 26 7 19c6 0 11 4 13 10 2-6 7-10 13-10 2 7-1 13-13 15Z"/><path d="M20 34c-7-1-13-6-13-14 7 0 12 5 13 11 1-6 6-11 13-11 0 8-6 13-13 14Zm0-8c-6-4-7-12 0-18 7 6 6 14 0 18Z"/><circle cx="20" cy="13" r="2" class="mark-sun"/>',
-    breath: '<path class="mark-tint" d="M9 12c9 0 9 9 13 9h9c4 0 5 4 1 5H21C12 26 11 17 9 17Z"/><path d="M5 19h6c3 0 4 1 6 4 2 3 4 4 7 4h7a4 4 0 0 0 0-8h-2M9 12h9c3 0 4-1 5-3s4-3 7-1c2 2 1 6-2 6h-2M9 31h8"/><circle cx="8" cy="12" r="2" class="mark-sun"/>',
-    checkup: '<path class="mark-tint" d="M8 8h21a3 3 0 0 1 3 3v14l-8 8H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z"/><path d="M5 14h27m-5-7v4M11 7v4M5 30V11a3 3 0 0 1 3-3h21a3 3 0 0 1 3 3v7M5 30a3 3 0 0 0 3 3h10"/><circle cx="28" cy="28" r="7" class="mark-sun"/><path d="m25 28 2 2 4-4"/>',
-    document: '<path class="mark-tint" d="M9 9h18l6 6v17H9Z"/><path d="M6 28V8a2 2 0 0 1 2-2h16m-12 4h15l6 6v17a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Zm15 0v6h6M15 20h7m-7 5h6"/><path class="mark-sun" d="m27 23 3 2v4l-3 2-3-2v-4Z"/>',
-    cells: '<path class="mark-tint" d="m9 14 7-4 7 4v9l-7 4-7-4Z"/><path d="m9 14 7-4 7 4v9l-7 4-7-4Zm14 3 5-3 6 3v7l-6 3-5-3Zm-7 10v5l5 3 5-3v-4"/><circle cx="16" cy="18.5" r="2.7" class="mark-sun"/><circle cx="28.5" cy="20.5" r="1.3" class="mark-tint"/>',
-    mobility: '<path class="mark-tint" d="m7 26 9-13 9 5-9 13Z"/><path d="m7 26 10-12 8 4m-8-4 4 9 10 5m-10-5-5 8H7M25 9a12 12 0 0 1 9 10m-5-3 5 3 2-5"/><circle cx="17" cy="14" r="3" class="mark-sun"/><path d="M31 28h4"/>',
-    imaging: '<path class="mark-tint" d="M5 9a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/><path d="M5 9a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Zm10 26h10M12 22a12 12 0 0 1 16 0m-13 3a7 7 0 0 1 10 0"/><circle cx="20" cy="15" r="2.6" class="mark-sun"/>',
+    family: '<path class="mark-tint" d="M20 28C9 22 13 15 17 17l3 2 3-2c4-2 8 5-3 11Z"/><path d="M8 6h3M7 6v9a10 10 0 0 0 20 0V6h-4M17 25v4a6 6 0 0 0 12 0v-4"/><circle cx="29" cy="22" r="3" class="mark-sun"/>',
+    growth: '<path class="mark-tint" d="M8 18c0-7 5-12 12-12s12 5 12 12v4c0 6-5 11-12 11S8 28 8 22Z"/><path d="M8 18c0-7 5-12 12-12s12 5 12 12v4c0 6-5 11-12 11S8 28 8 22Zm0 0H6a3 3 0 0 0 0 6h2m24-6h2a3 3 0 0 1 0 6h-2M21 6c3 4 1 7-3 7m-3 7h.1m9.9 0h.1m-8 6a4 4 0 0 0 6 0"/><path class="mark-sun" d="M22 6c2 3 1 5-2 6"/>',
+    bloom: '<path class="mark-tint" d="M12 13c2 1 4 2 8 2s6-1 8-2c1 6-2 10-6 13v6h-4v-6c-4-3-7-7-6-13Z"/><path d="M12 13c2 1 4 2 8 2s6-1 8-2c1 6-2 10-6 13v6h-4v-6c-4-3-7-7-6-13Zm0 2-3-4c-3-3-6-2-7 1m26 3 3-4c3-3 6-2 7 1"/><ellipse cx="5" cy="17" rx="3.2" ry="2.5" class="mark-sun"/><ellipse cx="35" cy="17" rx="3.2" ry="2.5" class="mark-sun"/>',
+    breath: '<path class="mark-tint" d="M16 10c-4-2-10 7-12 16-1 4 1 6 5 6 4 0 7-2 7-6Zm8 0c4-2 10 7 12 16 1 4-1 6-5 6-4 0-7-2-7-6Z"/><path d="M16 10c-4-2-10 7-12 16-1 4 1 6 5 6 4 0 7-2 7-6Zm8 0c4-2 10 7 12 16 1 4-1 6-5 6-4 0-7-2-7-6ZM20 5v10l-9 8m9-8 9 8m-18 0-2 4m20-4 2 4"/><path class="mark-sun" d="M18.5 5h3v8h-3z"/>',
+    checkup: '<rect x="7" y="8" width="26" height="27" rx="4" class="mark-tint"/><path d="M16 8H11a4 4 0 0 0-4 4v19a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4V12a4 4 0 0 0-4-4h-5M12 24h4l3-5 4 9 2-4h4"/><rect x="15" y="5" width="10" height="6" rx="2" class="mark-sun"/>',
+    document: '<path class="mark-tint" d="M10 9h16l6 6v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3Z"/><path d="M10 9h16l6 6v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3Zm16 0v7h6M15 24h6m-6 4h4M7 29V8a2 2 0 0 1 2-2h13"/><circle cx="25" cy="25" r="4.5" class="mark-sun"/><path d="m23 25 1.5 1.5L27 24"/>',
+    cells: '<path class="mark-tint" d="M20 5C17 11 8 17 8 24a12 12 0 0 0 24 0c0-7-9-13-12-19Z"/><path d="M20 5C17 11 8 17 8 24a12 12 0 0 0 24 0c0-7-9-13-12-19Z"/><ellipse cx="20" cy="25" rx="6.5" ry="4.5" transform="rotate(-24 20 25)" class="mark-sun"/><path d="M17 26c1-2 3-3 5-2"/>',
+    mobility: '<path class="mark-tint" d="M8 9h8l8 12c2 4-1 7-4 6-3-1-3-5-5-7L8 16Zm17 19c1-3 3-4 5-3l6 5-4 5-7-3c-2-1-1-3 0-4Z"/><path d="m10 7 8 8c2 2 2 4 4 5s4 3 3 5c-1 3-4 4-7 1-2-2-2-5-4-7l-8-6m30 19-6-5c-2-2-4-1-5 1-2 2-2 4 1 6l5 3m-2-20c4 1 6 4 6 7"/><circle cx="28" cy="23" r="2.6" class="mark-sun"/>',
+    imaging: '<rect x="5" y="6" width="30" height="22" rx="4" class="mark-tint"/><path d="M5 10a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Zm7 10 5-7 4 7 3-4h5m-9 12v6m-8 0h16"/><circle cx="30" cy="10.5" r="1.6" class="mark-sun"/>',
     samples: '<path class="mark-tint" d="M8 21h24v12H8Z"/><path d="M8 21h24v12H8ZM5 21h30M11 8h7m4 0h7m-16 0v17m4-17v17m7-17v17m4-17v17M10 33h20"/><path class="mark-sun" d="M13 17h4v8h-4Z"/>',
-    cradle: '<path class="mark-tint" d="M5 19c4 0 7 2 11 5h8c4-3 7-5 11-5-1 9-6 15-15 15S6 28 5 19Z"/><path d="M5 19c4 0 7 2 11 5h8c4-3 7-5 11-5-1 9-6 15-15 15S6 28 5 19Zm6 13 3 3h12l3-3M16 15h-3m14 0h-3m-4-8v3"/><circle cx="20" cy="17" r="3" class="mark-sun"/>'
+    cradle: '<path class="mark-tint" d="M15 12c-6 1-7 7-6 15l-2 7h25v-4c0-6-3-10-8-10l-3-4c-1-3-2-4-6-4Z"/><circle cx="17" cy="7.5" r="4"/><path d="M15 12c-6 1-7 7-6 15l-2 7h25v-4c0-6-3-10-8-10l-3-4c-1-3-2-4-6-4Zm0 9c1 5 4 9 9 9h3"/><circle cx="26" cy="25" r="2.5" class="mark-sun"/>'
   };
   const serviceIcon = name => `<svg class="service-symbol" viewBox="0 0 40 40" aria-hidden="true"
     fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${serviceMarks[name]}</svg>`;
@@ -277,8 +277,7 @@
         </div>
         <aside class="visit-card">
           <div class="visit-photo">
-            <img src="${base}assets/photos/clinic-reception.jpg" width="941" height="1672" alt="${esc(labels.receptionPhoto)}" fetchpriority="high">
-            <a href="https://www.instagram.com/reel/DeRCSpiRqd6/" aria-label="${esc(labels.photoSource)}">${instagramIcon}</a>
+            <img src="${base}assets/photos/clinic-team.jpg" width="1152" height="864" alt="${esc(labels.receptionPhoto)}" fetchpriority="high">
           </div>
           <div class="visit-copy">
             <div><h2>${esc(d.visitTitle)}</h2><p>${esc(d.visitText)}</p></div>
@@ -319,7 +318,9 @@
           <a class="text-link instagram-updates" href="${instagram}">${instagramIcon} @mercymed.kg ${arrow}</a></div>
         <div class="news-grid">${['p/Db7ozcnDPQ9', 'reel/DdqBF-ms0l8', 'reel/DdK9E1_MuC_'].map((post, index) => `
           <article><a href="https://www.instagram.com/${post}/">${instagramIcon} ${esc(labels.posts[index])}</a>
-            <details data-post="${post}"><summary>${esc(d.browse[3])}</summary></details></article>`).join('')}</div>
+            <iframe loading="lazy" title="${esc(labels.posts[index])}" src="https://www.instagram.com/${post}/embed/"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </article>`).join('')}</div>
       </section>
       ${cta()}`;
   } else if (page === 'about') {
@@ -436,15 +437,6 @@
         `<a class="footer-profile" href="${href}">${icon} ${label}</a>`).join('')}</div>
     </div>
     <div class="footer-bottom"><span>© 2026 MercyMed · COM360</span><p>${esc(d.privacy)}</p></div>`;
-
-  document.querySelectorAll('[data-post]').forEach(post => post.addEventListener('toggle', () => {
-    if (!post.open || post.querySelector('iframe')) return;
-    const frame = document.createElement('iframe');
-    frame.title = post.previousElementSibling.textContent.trim();
-    frame.src = 'https://www.instagram.com/' + post.dataset.post + '/embed/';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    post.append(frame);
-  }));
 
   const dock = document.querySelector('.bottom-dock');
   const pocket = dock.querySelector('.contact-pocket');
