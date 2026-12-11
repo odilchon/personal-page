@@ -927,7 +927,7 @@ footer { border-top: 1px solid var(--surface-line); }
   border-top: 1px solid var(--surface-line); box-shadow: 0 -8px 24px rgb(0 0 0 / 5%);
   -webkit-backdrop-filter: saturate(130%) blur(18px); backdrop-filter: saturate(130%) blur(18px);
 }
-.discount-strip { background: color-mix(in srgb, var(--cream) 72%, transparent); }
+.discount-strip { background: color-mix(in srgb, color-mix(in srgb, var(--cream) 90%, var(--orange)) 72%, transparent); }
 .discount-strip span { font-weight: 620; }
 .contact-pocket summary { min-height: 44px; background: var(--frost); }
 .contact-popover { padding: 9px; border-radius: 20px; }
