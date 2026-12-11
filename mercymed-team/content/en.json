@@ -408,6 +408,8 @@
   },
   "instagramUpdates": "Clinic updates on Instagram",
   "labels": {
+    "heroMobileBook": "Book a visit",
+    "heroMobileQuestion": "Contact on WhatsApp",
     "schedule": "Doctor availability",
     "maps": "Open Google Maps",
     "gis": "Open 2GIS",

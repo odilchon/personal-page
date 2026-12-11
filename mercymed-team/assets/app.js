@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=28');
+  const response = await fetch(base + 'content/' + lang + '.json?v=31');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -114,10 +114,14 @@
       `<img class="brand-icon" src="${base}assets/odoctor.png" width="20" height="20" alt="">`]
   ];
   const call = (style = 'button secondary') => `<a class="${style}" href="${callUrl}">${esc(d.call)}</a>`;
-  const ask = (style = 'button secondary') =>
-    `<a class="${style}" href="${whatsapp(d.booking.questionMessage)}">${whatsappIcon} ${esc(d.booking.question)}</a>`;
-  const book = (label = d.book, icon = arrow, { staff = '', service = '' } = {}) =>
-    `<button type="button" class="button primary booking-button" data-action="book" data-staff="${esc(staff)}" data-service="${esc(service)}" aria-haspopup="dialog">${esc(label)} ${icon}</button>`;
+  const actionLabel = (label, mobileLabel) => mobileLabel
+    ? `<span class="desktop-action-label">${esc(label)}</span><span class="mobile-action-label">${esc(mobileLabel)}</span>`
+    : esc(label);
+  const ask = (style = 'button secondary', mobileLabel) =>
+    `<a class="${style}" href="${whatsapp(d.booking.questionMessage)}">${whatsappIcon} ${actionLabel(d.booking.question, mobileLabel)}
+      ${mobileLabel ? `<span class="mobile-action-label">${pictogram('next')}</span>` : ''}</a>`;
+  const book = (label = d.book, icon = arrow, { staff = '', service = '', mobileLabel } = {}) =>
+    `<button type="button" class="button primary booking-button" data-action="book" data-staff="${esc(staff)}" data-service="${esc(service)}" aria-haspopup="dialog">${actionLabel(label, mobileLabel)} ${icon}</button>`;
   const link = (label, target, style = 'text-link') =>
     `<a class="${style}" href="${url(target)}">${esc(label)} ${arrow}</a>`;
   const logo = `<img src="${base}assets/mercymed-logo.png" alt="MercyMed" width="576" height="192">`;
@@ -270,7 +274,7 @@
           <p class="eyebrow">${esc(d.eyebrow)}</p>
           <h1>${esc(d.hero[0])} <span>${esc(d.hero[1])}</span></h1>
           <p class="lead">${esc(d.intro)}</p>
-          <div class="actions">${book(d.book, pictogram('next'))}${ask('button hero-question')}</div>
+          <div class="actions">${book(d.book, pictogram('next'), { mobileLabel: labels.heroMobileBook })}${ask('button hero-question', labels.heroMobileQuestion)}</div>
         </div>
         <aside class="visit-card">
           <div class="visit-photo">
@@ -386,7 +390,7 @@
                 <span class="micro" id="copy-status" role="status"></span>
               </div>
             </div>
-            <a class="contact-method" href="mailto:${email}"><span class="icon-tile">${pictogram('email')}</span><span>${email}</span></a>
+            <a class="contact-method" href="mailto:${email}"><span class="icon-tile">${pictogram('email')}</span><span>${email.replace('@', '@<wbr>')}</span></a>
             <a class="contact-method" href="${whatsapp(d.booking.questionMessage)}"><span class="icon-tile">${whatsappIcon}</span><span>${esc(d.booking.question)}</span></a>
             <a class="contact-method" href="${instagram}"><span class="icon-tile">${instagramIcon}</span><span>@mercymed.kg</span></a>
           </div>

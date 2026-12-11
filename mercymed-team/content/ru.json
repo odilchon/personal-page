@@ -408,6 +408,8 @@
   },
   "instagramUpdates": "Новости клиники в Instagram",
   "labels": {
+    "heroMobileBook": "Записаться",
+    "heroMobileQuestion": "Свяжитесь в WhatsApp",
     "schedule": "График приёма врачей",
     "maps": "Открыть Google Maps",
     "gis": "Открыть 2ГИС",
