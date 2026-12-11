@@ -777,8 +777,6 @@ h3 { letter-spacing: -.028em; }
 .hero-details small, .hero-details strong { display: block; overflow-wrap: anywhere; }
 .hero-details small { color: var(--ink); font-size: .78rem; }
 .hero-details strong { font-size: .99rem; line-height: 1.25; font-weight: 640; }
-.hero-details .hero-rating { background: var(--cream); }
-.hero-details .hero-rating:hover { background: var(--warm); }
 .hero-rating strong { white-space: nowrap; }
 
 .section { padding-block: clamp(38px, 5vw, 74px); }
