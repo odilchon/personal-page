@@ -410,6 +410,8 @@
   },
   "instagramUpdates": "Клиниканын жаңылыктары Instagram’да",
   "labels": {
+    "heroMobileBook": "Жазылуу",
+    "heroMobileQuestion": "WhatsApp’тан жазыңыз",
     "schedule": "Дарыгерлердин кабыл алуу графиги",
     "maps": "Google Maps’тан ачуу",
     "gis": "2ГИСтен ачуу",

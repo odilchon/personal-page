@@ -750,6 +750,7 @@ h3 { letter-spacing: -.028em; }
 .hero .booking-button { min-height: 52px; padding-inline: 20px; }
 .hero-question { background: transparent; padding-inline: 12px; }
 .hero-question:hover { color: var(--charcoal); background: var(--grey); }
+.mobile-action-label { display: none; }
 
 .visit-card {
   position: relative; display: grid; align-content: start; align-self: center;
@@ -987,9 +988,11 @@ dialog::backdrop { background: rgb(32 32 32 / 57%); }
   .hero-copy { padding: 14px 10px 9px; }
   .hero h1 { font-size: clamp(34px, 7.3vw, 53px); }
   .hero .lead { font-size: 1rem; margin-top: 15px; }
-  .hero .actions { margin-top: 15px; gap: 3px 6px; }
-  .hero .booking-button { min-height: 46px; }
-  .hero-question { font-size: .86rem; padding-inline: 5px; }
+  .hero .actions { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: stretch; gap: 7px; max-width: 430px; margin-top: 15px; }
+  .hero .actions .button { min-width: 0; min-height: 46px; padding: 6px clamp(6px, 2vw, 14px); gap: 4px; font-size: clamp(12px, 3.45vw, 15px); }
+  .hero .actions .desktop-action-label, .hero-question > .whatsapp-icon { display: none; }
+  .hero .actions .mobile-action-label { display: inline-flex; align-items: center; }
+  .hero .actions .line-icon { display: block; flex: none; width: 12px; height: 12px; }
   .visit-card { border-radius: 18px; }
   .visit-copy p { display: none; }
   .visit-jump { flex-basis: 44px; }
@@ -1000,6 +1003,13 @@ dialog::backdrop { background: rgb(32 32 32 / 57%); }
   .quick-services a:last-child { grid-column: 1 / -1; }
   .service-mark { width: 48px; height: 48px; border-radius: 13px; }
   .service-symbol { width: 34px; height: 34px; }
+  .care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .care-card { min-width: 0; padding: clamp(10px, 3.3vw, 22px); border-radius: 16px; overflow-wrap: anywhere; }
+  .care-card .service-mark { width: 41px; height: 41px; border-radius: 11px; }
+  .care-card .service-symbol { width: 29px; height: 29px; }
+  .care-card h3 { font-size: clamp(15px, 4.1vw, 21px); line-height: 1.2; hyphens: auto; }
+  .care-card p { margin-top: 7px; font-size: clamp(13px, 3.6vw, 16px); line-height: 1.4; }
+  .care-card .booking-button { max-width: 100%; min-height: 44px; margin-top: 12px; padding: 5px 7px; font-size: clamp(12px, 3.25vw, 15px); }
   .lab-discount { grid-template-columns: 1fr; border-radius: 25px; }
   .lab-art { min-height: 172px; padding: 16px 14px 8px; }
   .lab-orbit { left: 18%; width: 64%; transform: rotate(-15deg); }
@@ -1015,6 +1025,27 @@ dialog::backdrop { background: rgb(32 32 32 / 57%); }
   .faq h2 { max-width: none; }
   .page-intro, .about-hero, .contact-column, .contact-map { border-radius: 24px; }
   .about-photo { justify-self: stretch; max-width: none; }
+  .contact-column {
+    display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); align-items: start;
+    gap: 16px clamp(8px, 3vw, 20px); padding: clamp(11px, 3vw, 20px);
+  }
+  .contact-column > * { min-width: 0; }
+  .contact-methods { align-content: start; }
+  .contact-method { gap: 5px; min-height: 44px; padding-block: 7px; font-size: clamp(12px, 3.3vw, 15px); line-height: 1.35; }
+  .contact-method .icon-tile { width: clamp(18px, 5.8vw, 23px); height: clamp(18px, 5.8vw, 23px); border-radius: 6px; }
+  .contact-method .icon-tile svg { width: 14px; height: 14px; }
+  .phone-line { gap: 4px; }
+  .phone-line a { font-variant-numeric: tabular-nums; }
+  .copy-phone { padding: 4px 6px; font-size: .75rem; overflow-wrap: anywhere; }
+  .clinic-hours { margin: 0; padding: 7px 0 0 clamp(8px, 3vw, 20px); border-left: 1px solid var(--line); border-radius: 0; background: transparent; }
+  .clinic-hours h2 { gap: 4px; font-size: clamp(14px, 4vw, 21px); overflow-wrap: anywhere; }
+  .clinic-hours h2 svg { flex: none; width: 15px; height: 15px; }
+  .hours-list { margin: 8px 0 6px; font-size: clamp(12px, 3.3vw, 15px); line-height: 1.3; }
+  .hours-list > div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: 5px; }
+  .clinic-hours .micro, .clinic-hours .text-link { font-size: clamp(11px, 3vw, 14px); line-height: 1.35; overflow-wrap: anywhere; }
+  .clinic-hours .text-link { display: inline-block; padding-block: 7px; }
+  .clinic-hours .text-link span { display: none; }
+  .contact-booking { grid-column: 1 / -1; margin-top: 0; }
   .bottom-dock .discount-strip { font-size: 13px; }
   dialog { inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: 94dvh; border-radius: 24px 24px 0 0; }
   .booking-header { gap: 5px 8px; padding: 14px 14px 12px; }
@@ -1022,9 +1053,20 @@ dialog::backdrop { background: rgb(32 32 32 / 57%); }
   .booking-header .icon-tile { width: 34px; height: 34px; }
   .booking-header p { grid-column: 2 / -1; margin-top: 0; font-size: .88rem; }
   .booking-header .dialog-x { grid-column: 3; grid-row: 1; }
-  .booking-content { grid-template-columns: 1fr; padding: 0 14px 16px; gap: 10px; }
+  .booking-content { grid-template-columns: minmax(0, 1fr); padding: 0 14px 16px; gap: 10px; }
   .booking-fields { grid-template-columns: repeat(2,minmax(0, 1fr)); padding: 11px; }
+  .booking-fields label { min-inline-size: 0; grid-template-columns: minmax(0, 1fr); align-content: space-between; }
   .booking-fields label:has(:is(#booking-staff, #booking-service)) { grid-column: 1 / -1; }
+  .booking-fields :is(input, select) {
+    display: block; inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; block-size: 44px;
+    padding-inline: 8px 27px; -webkit-appearance: none; appearance: none;
+    background-repeat: no-repeat; background-size: 15px; background-position: right 8px center;
+  }
+  .booking-fields select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%23404040' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  #booking-date { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23404040' stroke-width='1.5' stroke-linecap='round'%3E%3Crect x='3' y='5' width='14' height='12' rx='2'/%3E%3Cpath d='M6 3v4m8-4v4M3 9h14'/%3E%3C/svg%3E"); }
+  #booking-date::-webkit-calendar-picker-indicator { opacity: 0; }
+  #booking-date::-webkit-datetime-edit { padding: 0; }
+  #booking-date::-webkit-date-and-time-value { margin: 0; min-inline-size: 0; text-align: start; }
   .booking-fields legend { grid-column: 1 / -1; }
   .dialog-actions { flex-wrap: nowrap; padding: 9px 12px max(10px, env(safe-area-inset-bottom)); }
   .dialog-actions .button { flex: 0 1 auto; min-width: 0; }
