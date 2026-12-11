@@ -1,13 +1,13 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=26');
+  const response = await fetch(base + 'content/' + lang + '.json?v=27');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
   const clinicPhone = '+996 770 231 813';
   const clinicDigits = clinicPhone.replace(/\D/g, '');
-  const whatsapp = message => 'https://wa.me/' + clinicDigits + '?text=' + encodeURIComponent(message);
+  const whatsapp = (message = '') => 'https://wa.me/' + clinicDigits + (message ? '?text=' + encodeURIComponent(message) : '');
   const callUrl = 'tel:+' + clinicDigits;
   const email = 'medicalcenter@mercymed.kg';
   const gis = 'https://2gis.kg/bishkek/firm/70000001080819179';
@@ -73,6 +73,12 @@
     shield: '<path d="M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6l-8-3Zm-4 9 3 3 5-6"/>',
     file: '<path d="M13 3H6v18h12V8l-5-5Zm0 0v5h5M9 12h6m-6 4h6"/>',
     pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/>',
+    star: '<path fill="currentColor" stroke="none" d="M12 2.5l2.9 5.9 6.5 1-4.7 4.5 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.5 6.5-1Z"/>',
+    work: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-11 0v2h4v-2"/>',
+    outreach: '<path d="M3 18V8a2 2 0 0 1 2-2h9v12m0-9h4l3 4v5h-2m-8 0h4m-12 0h3m2-9v5m-2.5-2.5h5"/><circle cx="8" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    education: '<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/>',
+    book: '<path d="M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     phone: '<path d="m7 3 4 5-2 2c1 2 3 4 5 5l2-2 5 4-1 3c-8 3-19-8-17-16l4-1Z"/>',
     email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
@@ -84,17 +90,17 @@
   const pictogram = name => lineIcon(icons[name]);
   // Custom medical symbols in charcoal with amber details.
   const serviceMarks = {
-    family: '<path class="mark-tint" d="M20 28C9 22 13 15 17 17l3 2 3-2c4-2 8 5-3 11Z"/><path d="M8 6h3M7 6v9a10 10 0 0 0 20 0V6h-4M17 25v4a6 6 0 0 0 12 0v-4"/><circle cx="29" cy="22" r="3" class="mark-sun"/>',
-    growth: '<path class="mark-tint" d="M8 18c0-7 5-12 12-12s12 5 12 12v4c0 6-5 11-12 11S8 28 8 22Z"/><path d="M8 18c0-7 5-12 12-12s12 5 12 12v4c0 6-5 11-12 11S8 28 8 22Zm0 0H6a3 3 0 0 0 0 6h2m24-6h2a3 3 0 0 1 0 6h-2M21 6c3 4 1 7-3 7m-3 7h.1m9.9 0h.1m-8 6a4 4 0 0 0 6 0"/><path class="mark-sun" d="M22 6c2 3 1 5-2 6"/>',
-    bloom: '<path class="mark-tint" d="M12 13c2 1 4 2 8 2s6-1 8-2c1 6-2 10-6 13v6h-4v-6c-4-3-7-7-6-13Z"/><path d="M12 13c2 1 4 2 8 2s6-1 8-2c1 6-2 10-6 13v6h-4v-6c-4-3-7-7-6-13Zm0 2-3-4c-3-3-6-2-7 1m26 3 3-4c3-3 6-2 7 1"/><ellipse cx="5" cy="17" rx="3.2" ry="2.5" class="mark-sun"/><ellipse cx="35" cy="17" rx="3.2" ry="2.5" class="mark-sun"/>',
-    breath: '<path class="mark-tint" d="M16 10c-4-2-10 7-12 16-1 4 1 6 5 6 4 0 7-2 7-6Zm8 0c4-2 10 7 12 16 1 4-1 6-5 6-4 0-7-2-7-6Z"/><path d="M16 10c-4-2-10 7-12 16-1 4 1 6 5 6 4 0 7-2 7-6Zm8 0c4-2 10 7 12 16 1 4-1 6-5 6-4 0-7-2-7-6ZM20 5v10l-9 8m9-8 9 8m-18 0-2 4m20-4 2 4"/><path class="mark-sun" d="M18.5 5h3v8h-3z"/>',
-    checkup: '<rect x="7" y="8" width="26" height="27" rx="4" class="mark-tint"/><path d="M16 8H11a4 4 0 0 0-4 4v19a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4V12a4 4 0 0 0-4-4h-5M12 24h4l3-5 4 9 2-4h4"/><rect x="15" y="5" width="10" height="6" rx="2" class="mark-sun"/>',
-    document: '<path class="mark-tint" d="M10 9h16l6 6v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3Z"/><path d="M10 9h16l6 6v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3Zm16 0v7h6M15 24h6m-6 4h4M7 29V8a2 2 0 0 1 2-2h13"/><circle cx="25" cy="25" r="4.5" class="mark-sun"/><path d="m23 25 1.5 1.5L27 24"/>',
-    cells: '<path class="mark-tint" d="M20 5C17 11 8 17 8 24a12 12 0 0 0 24 0c0-7-9-13-12-19Z"/><path d="M20 5C17 11 8 17 8 24a12 12 0 0 0 24 0c0-7-9-13-12-19Z"/><ellipse cx="20" cy="25" rx="6.5" ry="4.5" transform="rotate(-24 20 25)" class="mark-sun"/><path d="M17 26c1-2 3-3 5-2"/>',
-    mobility: '<path class="mark-tint" d="M8 9h8l8 12c2 4-1 7-4 6-3-1-3-5-5-7L8 16Zm17 19c1-3 3-4 5-3l6 5-4 5-7-3c-2-1-1-3 0-4Z"/><path d="m10 7 8 8c2 2 2 4 4 5s4 3 3 5c-1 3-4 4-7 1-2-2-2-5-4-7l-8-6m30 19-6-5c-2-2-4-1-5 1-2 2-2 4 1 6l5 3m-2-20c4 1 6 4 6 7"/><circle cx="28" cy="23" r="2.6" class="mark-sun"/>',
-    imaging: '<rect x="5" y="6" width="30" height="22" rx="4" class="mark-tint"/><path d="M5 10a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Zm7 10 5-7 4 7 3-4h5m-9 12v6m-8 0h16"/><circle cx="30" cy="10.5" r="1.6" class="mark-sun"/>',
-    samples: '<path class="mark-tint" d="M8 21h24v12H8Z"/><path d="M8 21h24v12H8ZM5 21h30M11 8h7m4 0h7m-16 0v17m4-17v17m7-17v17m4-17v17M10 33h20"/><path class="mark-sun" d="M13 17h4v8h-4Z"/>',
-    cradle: '<path class="mark-tint" d="M15 12c-6 1-7 7-6 15l-2 7h25v-4c0-6-3-10-8-10l-3-4c-1-3-2-4-6-4Z"/><circle cx="17" cy="7.5" r="4"/><path d="M15 12c-6 1-7 7-6 15l-2 7h25v-4c0-6-3-10-8-10l-3-4c-1-3-2-4-6-4Zm0 9c1 5 4 9 9 9h3"/><circle cx="26" cy="25" r="2.5" class="mark-sun"/>'
+    family: '<path class="mark-tint" d="M5 11h11v6a5.5 5.5 0 0 1-11 0Z"/><path d="M7 6H5v11a5.5 5.5 0 0 0 11 0V6h-2m-3.5 17v4a7 7 0 0 0 14 0v-5m0 5a7 7 0 0 0 7 7"/><circle class="mark-sun" cx="24.5" cy="18" r="4"/><path d="M29 8h7m-3.5-3.5v7"/>',
+    growth: '<path class="mark-tint" d="M6 33v-4a6 6 0 0 1 6-6h5a6 6 0 0 1 6 6v4Z"/><circle cx="14.5" cy="14" r="5.5"/><path d="M6 33v-4a6 6 0 0 1 6-6h5a6 6 0 0 1 6 6v4m-13 0v-4m9 4v-4"/><rect class="mark-tint" x="28" y="5" width="7" height="29" rx="2"/><path d="M29 11h3m-3 6h3m-3 6h3m-3 6h3"/>',
+    bloom: '<path class="mark-tint" d="M12 14c4 3 12 3 16 0 1 6-1.8 10-6 13v5h-4v-5c-4.2-3-7-7-6-13Z"/><path d="M12 16 9 12a4 4 0 0 0-6 0m25 4 3-4a4 4 0 0 1 6 0m-22 7c1.2 3.6 3.5 4.7 5 6.3 1.5-1.6 3.8-2.7 5-6.3"/><circle class="mark-sun" cx="6" cy="17" r="3"/><circle class="mark-sun" cx="34" cy="17" r="3"/>',
+    breath: '<path class="mark-tint" d="M16 12c-3-3-9 5-11 10-2 4-2 9 1 10 2 1 6 0 8-2 2-2 2-4 2-7Zm8 0c3-3 9 5 11 10 2 4 2 9-1 10-2 1-6 0-8-2-2-2-2-4-2-7Z"/><path d="M18 6v8l-7 8m11-16v8l7 8"/><path class="mark-accent" d="m11 22-2 5m2-5 2 1m16-1 2 5m-2-5-2 1"/>',
+    checkup: '<rect x="6" y="9" width="28" height="25" rx="5" class="mark-tint"/><path d="M6 17h28M13 6v6m14-6v6"/><path class="mark-accent" d="m14 25 4 4 8-8"/>',
+    document: '<path class="mark-tint" d="M9 5h15l7 7v19a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3Z"/><path d="M24 5v7h7M15 23h10m-10 5h8"/><path class="mark-accent" d="M18 12v7m-3.5-3.5h7"/>',
+    cells: '<path class="mark-tint" d="M20 5c-3.5 7-11 13.5-11 19a11 11 0 1 0 22 0c0-5.5-7.5-12-11-19Z"/><path class="mark-accent" d="M14 24a6 6 0 0 0 6 6"/><ellipse cx="22.5" cy="22.5" rx="3.8" ry="2.5" transform="rotate(-27 22.5 22.5)" class="mark-sun"/>',
+    mobility: '<circle cx="22" cy="8" r="3.5" class="mark-sun"/><path d="m6 19 7-2 6-4 4 6 6 3m-10-9-3 10m0 0 9 2 5 7m-14-9-5 8H5"/><path class="mark-accent" d="M33 10a9 9 0 0 1 2 8m-2-1 2 1 2-2"/>',
+    imaging: '<rect x="5" y="6" width="30" height="22" rx="4" class="mark-tint"/><path d="M20 28v6m-7 0h14"/><path class="mark-accent" d="M9 18h5l3-6 4 10 3-5h7"/>',
+    samples: '<path class="mark-tint" d="M8 9h9v20a4.5 4.5 0 0 1-9 0Zm15 0h9v20a4.5 4.5 0 0 1-9 0Z"/><path d="M6 9h13m2 0h13M8 20h9m6-4h9"/><path class="mark-accent" d="M12 25v4m15-8v8"/>',
+    cradle: '<path class="mark-tint" d="M9 22c0-4 4-8 11-8s11 4 11 8c0 6-4 10-11 13-7-3-11-7-11-13Z"/><circle cx="20" cy="10" r="5.5"/><path d="M10 20c5 7 11 10 16 12m4-12c-3 3-6 5-9 6"/><path class="mark-accent" d="M19 11.5c.6.5 1.4.5 2 0"/>'
   };
   const serviceIcon = name => `<svg class="service-symbol" viewBox="0 0 40 40" aria-hidden="true"
     fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${serviceMarks[name]}</svg>`;
@@ -198,7 +204,7 @@
       <h2>${esc(d.programsTitle)}</h2>
       <div class="cards">${programPages.map(([target, item]) => `
         <article class="card program-card">
-          <span class="icon-tile">${pictogram(target === 'partners' ? 'family' : 'file')}</span>
+          <span class="icon-tile">${pictogram(target === 'partners' ? 'work' : 'education')}</span>
           <h3><a href="${url('about#' + target)}">${esc(item.name)} ${pictogram('next')}</a></h3>
           <p>${esc(item.summary)}</p>
         </article>`).join('')}</div>
@@ -211,13 +217,17 @@
       <ul class="consultation-languages" role="list">${consultationLanguages.map(([language, name, flag]) =>
         `<li lang="${language}"><img src="${base}assets/flags/${flag}.svg" alt="" width="24" height="18"><span>${name}</span></li>`).join('')}</ul>
     </section>`;
-  const topicList = (topics, heading = 'h4') => `
-    <ul class="program-topics" role="list">${topics.map(([title, copy]) => `
-      <li><${heading}>${esc(title)}</${heading}><p>${esc(copy)}</p></li>`).join('')}</ul>`;
-  const partnerSection = (id, item) => `
+  const topicList = (topics, heading, marks = []) => `
+    <ul class="program-topics" role="list">${topics.map(([title, copy], i) => `
+      <li>${marks[i] ? pictogram(marks[i]) : ''}<div><${heading}>${esc(title)}</${heading}><p>${esc(copy)}</p></div></li>`).join('')}</ul>`;
+  const programHeader = (icon, heading, item, copy) => `
+    <header class="program-heading">
+      <span class="icon-tile">${pictogram(icon)}</span>
+      <div><${heading}>${esc(item.name)}</${heading}><p>${esc(copy)}</p></div>
+    </header>`;
+  const partnerSection = (id, item, icon) => `
     <section class="partner-section" id="${id}">
-      <h4>${esc(item.name)}</h4>
-      <p>${esc(item.intro)}</p>
+      ${programHeader(icon, 'h4', item, item.intro)}
       ${topicList(item.topics, 'h5')}
     </section>`;
   const programContact = (label, copy) => `
@@ -274,7 +284,9 @@
         <div class="hero-details">
           <a href="${url('contact')}">${pictogram('pin')}<span><small>${esc(d.contactDetails.addressLabel)}</small><strong>${esc(d.contactDetails.street)}</strong></span></a>
           <a href="${callUrl}">${pictogram('phone')}<span><small>${esc(d.contactDetails.phoneLabel)}</small><strong>${clinicPhone}</strong></span></a>
+          <a href="${url('contact#clinic-hours')}">${pictogram('clock')}<span><small>${esc(d.clinicHours.title)}</small><strong>${esc(d.clinicHours.weekdays)} · 09:00–17:00</strong></span></a>
           <a href="#consultation-languages">${globe}<span><small>${esc(labels.international)}</small><strong>${esc(d.languageTitle)}</strong></span></a>
+          <a class="hero-rating" href="${gis}">${pictogram('star')}<span><small>${esc(labels.reviews)}</small><strong>${esc(labels.gisRating)}</strong></span></a>
         </div>
       </section>
       <section class="section service-preview">
@@ -337,15 +349,14 @@
         <section class="program-detail" id="partners">
           <h3>${esc(d.partners.name)}</h3>
           <div class="partner-grid">
-            ${partnerSection('corporate', corporate)}
-            ${partnerSection('mobile-clinics', mobileClinics)}
+            ${partnerSection('corporate', corporate, 'work')}
+            ${partnerSection('mobile-clinics', mobileClinics, 'outreach')}
           </div>
           ${programContact(corporate.action, d.partnershipNotice)}
         </section>
-        <section class="program-detail" id="education">
-          <h3>${esc(education.name)}</h3>
-          <p class="lead">${esc(education.audience)}</p>
-          ${topicList(education.topics)}
+        <section class="program-detail education-detail" id="education">
+          ${programHeader('education', 'h3', education, education.audience)}
+          ${topicList(education.topics, 'h4', ['family', 'book', 'work'])}
           ${programContact(education.action, education.inquiry)}
         </section>
       </section>
@@ -363,6 +374,7 @@
       ${cta()}`;
   } else if (page === 'contact') {
     const c = d.contactDetails;
+    const hours = d.clinicHours;
     body = `
       ${intro(d.contactTitle, d.contactIntro)}
       <div class="contact-grid">
@@ -378,8 +390,14 @@
             <a class="contact-method" href="${whatsapp(d.booking.questionMessage)}"><span class="icon-tile">${whatsappIcon}</span><span>${esc(d.booking.question)}</span></a>
             <a class="contact-method" href="${instagram}"><span class="icon-tile">${instagramIcon}</span><span>@mercymed.kg</span></a>
           </div>
-          <section class="clinic-hours">
-            <h2>${pictogram('clock')} ${esc(d.hoursTitle)}</h2><p>${esc(d.hours)}</p>
+          <section class="clinic-hours" id="clinic-hours">
+            <h2>${pictogram('clock')} ${esc(hours.title)}</h2>
+            <dl class="hours-list">
+              <div><dt>${esc(hours.weekdays)}</dt><dd>09:00–17:00 <small>${esc(hours.break)} 12:00–13:00</small></dd></div>
+              <div><dt>${esc(hours.weekends)}</dt><dd>${esc(hours.closed)}</dd></div>
+              <div><dt>${esc(hours.lab)}</dt><dd>08:00–12:00 <small>${esc(hours.weekdays)}</small></dd></div>
+            </dl>
+            <p class="micro">${esc(d.hours)}</p>
             <a class="text-link" href="${schedule}">${esc(labels.schedule)} ${arrow}</a>
           </section>
           <section class="contact-booking">
@@ -393,8 +411,8 @@
             <p>${esc(c.street)} <span class="micro">${esc(c.addressNote)}</span></p>
             <iframe title="${esc(c.mapLink)}" loading="lazy" src="${googleEmbed}" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <div class="actions">
-              <a class="button secondary" href="${googleMaps}">${esc(labels.maps)} ${arrow}</a>
-              <a class="button secondary" href="${gis}">${esc(labels.gis)} ${arrow}</a>
+              <a class="button secondary" href="${googleMaps}">${pictogram('pin')} ${esc(labels.maps)}</a>
+              <a class="button secondary" href="${gis}">${pictogram('map')} ${esc(labels.gis)}</a>
             </div>
           </section>
           <section class="contact-profiles">
@@ -419,7 +437,7 @@
       <div class="footer-contact"><h2>${esc(d.nav[4])}</h2>
         <a href="${callUrl}">${clinicPhone}</a><a href="mailto:${email}">${email}</a>
         <a href="${googleMaps}">${esc(d.contactDetails.street)}</a>
-        <a href="${schedule}">${esc(d.hoursTitle)}</a></div>
+        <a href="${url('contact#clinic-hours')}">${esc(d.clinicHours.weekdays)} · 09:00–17:00</a></div>
       <div><h2>${esc(labels.findUs)}</h2>${profiles.map(([label, href, icon]) =>
         `<a class="footer-profile" href="${href}">${icon} ${label}</a>`).join('')}</div>
     </div>
@@ -457,9 +475,11 @@
   dialog.innerHTML = `
     <header class="booking-header">
       <span class="icon-tile">${whatsappIcon}</span>
-      <h2 id="dialog-title" tabindex="-1" autofocus>${esc(booking.title)}</h2>
-      <p id="dialog-desc">${esc(booking.description)}</p>
-      <button type="button" class="dialog-x" aria-label="${esc(d.close)}">×</button>
+      <div class="booking-intro">
+        <h2 id="dialog-title" tabindex="-1" autofocus>${esc(booking.title)}</h2>
+        <p id="dialog-desc">${esc(booking.description)}</p>
+      </div>
+      <button type="button" class="dialog-x" aria-label="${esc(d.close)}">${lineIcon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
     </header>
     <div class="booking-content">
     <details class="booking-options">
@@ -476,22 +496,20 @@
       </fieldset>
     </details>
     <div id="message">
-      <div class="draft-heading"><label for="booking-draft">${esc(booking.previewLabel)}</label>
-        <button type="button" class="draft-reset" hidden>${esc(labels.reset)}</button></div>
+      <label for="booking-draft">${esc(booking.previewLabel)}</label>
       <p class="micro" id="draft-help">${esc(labels.previewHelp)}</p>
-      <textarea id="booking-draft" rows="7" aria-describedby="draft-help" autocomplete="off"></textarea>
+      <textarea id="booking-draft" rows="6" placeholder="${esc(booking.placeholder)}" aria-describedby="draft-help" autocomplete="off"></textarea>
     </div>
     </div>
     <div class="dialog-actions">
       <button type="button" class="button secondary dialog-close" >${esc(d.close)}</button>
-      <a class="button primary booking-button" href="${whatsapp(booking.message)}" id="open-whatsapp">${whatsappIcon} ${esc(booking.open)}</a>
+      <a class="button primary booking-button" href="${whatsapp()}" id="open-whatsapp">${whatsappIcon} ${esc(booking.open)}</a>
     </div>`;
   const bookingOptions = dialog.querySelector('.booking-options');
   const staffChoice = dialog.querySelector('#booking-staff');
   const serviceChoice = dialog.querySelector('#booking-service');
   const dateChoice = dialog.querySelector('#booking-date');
   const preview = dialog.querySelector('#booking-draft');
-  const resetDraft = dialog.querySelector('.draft-reset');
   const whatsappButton = dialog.querySelector('#open-whatsapp');
   const today = new Date();
   today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -523,50 +541,27 @@
     [booking.language, dialog.querySelector('#booking-language')], [booking.date, dateChoice], [booking.time, dialog.querySelector('#booking-time')]
   ];
 
-  let lastGenerated = '';
-  let lastDetails = '';
-  function updateDraft({ reset = false } = {}) {
+  function syncDraftLink() {
     const details = bookingChoices
       .filter(([, field]) => field.value && field.validity.valid)
-      .map(([label, field]) => `\n${label}: ${field.selectedOptions?.[0]?.text ?? field.value}`).join('');
-    const message = booking.message + details + '\n' + booking.patientTemplate;
-    if (reset || preview.value === lastGenerated) {
-      preview.value = message;
-    } else if (lastDetails && preview.value.includes(lastDetails)) {
-      preview.value = preview.value.replace(lastDetails, details);
-    } else if (details && details !== lastDetails) {
-      if (!lastDetails && preview.value.startsWith(booking.message)) {
-        preview.value = booking.message + details + preview.value.slice(booking.message.length);
-      } else if (!lastDetails) {
-        preview.value = preview.value.trimEnd() + details;
-      }
-    }
-    lastDetails = details;
-    lastGenerated = message;
-    syncDraftLink();
-  }
-  function syncDraftLink() {
-    whatsappButton.href = whatsapp(preview.value);
-    resetDraft.hidden = preview.value === lastGenerated;
+      .map(([label, field]) => `${label}: ${field.selectedOptions?.[0]?.text ?? field.value}`).join('\n');
+    const message = [preview.value.trim(), details].filter(Boolean).join('\n\n');
+    whatsappButton.href = whatsapp(message);
   }
   dialog.querySelector('.booking-fields').addEventListener('input', event => {
     if (event.target === staffChoice || event.target === serviceChoice) {
       filterBookingOptions(staffChoice.value, serviceChoice.value);
     }
-    updateDraft();
+    syncDraftLink();
   });
   preview.addEventListener('input', syncDraftLink);
-  resetDraft.addEventListener('click', () => {
-    updateDraft({ reset: true });
-    preview.focus();
-  });
   whatsappButton.addEventListener('click', event => {
     if (!dateChoice.validity.valid) {
       event.preventDefault();
       bookingOptions.open = true;
       dateChoice.reportValidity();
     }
-    if (!preview.value.trim()) { event.preventDefault(); preview.focus(); }
+    syncDraftLink();
   });
 
   const search = document.querySelector('#staff-search');
@@ -653,10 +648,12 @@
       return;
     }
     if (action === 'book') {
+      preview.value = '';
+      for (const [, field] of bookingChoices) field.value = '';
       filterBookingOptions(control.dataset.staff, control.dataset.service);
-      updateDraft({ reset: true });
+      syncDraftLink();
       pocket.open = false;
-      bookingOptions.open = !matchMedia('(max-width: 760px)').matches;
+      bookingOptions.open = !!(staffChoice.value || serviceChoice.value) || !matchMedia('(max-width: 760px)').matches;
       dialog.showModal();
       dialog.querySelector('.booking-content').scrollTop = 0;
     }
