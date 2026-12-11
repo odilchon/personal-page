@@ -382,7 +382,7 @@
     "title": "Book via WhatsApp",
     "description": "Write a message for reception. You can also choose your visit preferences. The clinic will confirm your appointment time.",
     "previewLabel": "Message draft",
-    "placeholder": "Hello! I’d like to book an appointment at MercyMed.\nPatient’s full name:\nDate of birth:\nContact number:",
+    "placeholder": "Hello! I’d like to book an appointment at MercyMed.",
     "open": "Open WhatsApp",
     "preferences": "Visit preferences (optional)",
     "specialist": "Clinician",
