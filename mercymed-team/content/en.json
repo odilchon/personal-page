@@ -124,7 +124,14 @@
   "contactIntro": "Find the clinic, check how to get there, or see how to request an appointment.",
   "locationTitle": "Find MercyMed",
   "location": "Bishkek · Tunguch microdistrict, near Ayu Grand",
-  "hoursTitle": "Doctor availability",
+  "clinicHours": {
+    "title": "Clinic hours",
+    "weekdays": "Mon–Fri",
+    "weekends": "Sat–Sun",
+    "closed": "Closed",
+    "break": "Break",
+    "lab": "Laboratory"
+  },
   "hours": "Hours vary by doctor. Confirm the day and time with reception.",
   "map": "Map pin awaiting confirmation",
   "socialTitle": "Stay connected",
@@ -373,9 +380,9 @@
   ],
   "booking": {
     "title": "Book via WhatsApp",
-    "description": "Choose your preferences, then review and edit the message. Reception will confirm availability.",
+    "description": "Write a message for reception. You can also choose your visit preferences. The clinic will confirm your appointment time.",
     "previewLabel": "Message draft",
-    "message": "Hello! I would like to book a consultation at MercyMed. Could you please let me know what times are available?",
+    "placeholder": "Hello! I’d like to book an appointment at MercyMed.\nPatient’s full name:\nDate of birth:\nContact number:",
     "open": "Open WhatsApp",
     "preferences": "Visit preferences (optional)",
     "specialist": "Clinician",
@@ -391,7 +398,6 @@
     "question": "Ask a question on WhatsApp",
     "questionMessage": "Hello! I have a question about MercyMed.",
     "language": "Consultation language",
-    "patientTemplate": "Patient’s full name:\nDate of birth:\nContact number:\nAdditional request (optional):",
     "matchNote": "Reception will handle requests for this service."
   },
   "staffSearch": {
@@ -402,9 +408,11 @@
   },
   "instagramUpdates": "Clinic updates on Instagram",
   "labels": {
-    "schedule": "View the clinic’s schedule",
+    "schedule": "Doctor availability",
     "maps": "Open Google Maps",
     "gis": "Open 2GIS",
+    "reviews": "Reviews",
+    "gisRating": "5.0 on 2GIS",
     "pages": "Pages",
     "findUs": "Find us",
     "contact": "Get in touch",
@@ -412,8 +420,7 @@
     "organizations": "Organisations",
     "specialty": "Specialty",
     "allSpecialties": "All specialties",
-    "previewHelp": "Edit the draft here. It stays on this page until you choose to open WhatsApp.",
-    "reset": "Reset draft",
+    "previewHelp": "Your selected preferences will be added after your message in WhatsApp.",
     "labTitle": "30% off tests at partner labs",
     "labStrip": "30% off partner lab tests",
     "details": "Details",
