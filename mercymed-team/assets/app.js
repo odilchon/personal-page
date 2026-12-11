@@ -1,7 +1,7 @@
 (async () => {
   const { lang } = document.documentElement;
   const { page, base } = document.body.dataset;
-  const response = await fetch(base + 'content/' + lang + '.json?v=24');
+  const response = await fetch(base + 'content/' + lang + '.json?v=25');
   if (!response.ok) throw new Error('Content unavailable');
   const d = await response.json();
   const { corporate, education, 'mobile-clinics': mobileClinics } = d.programs;
@@ -17,8 +17,8 @@
   const schedule = 'https://www.instagram.com/stories/highlights/18079422320184884/';
   const labels = d.labels;
   const consultationLanguages = [
-    ['ky', 'Кыргызча'], ['ru', 'Русский'], ['en', 'English'],
-    ['zh', '中文'], ['de', 'Deutsch'], ['fr', 'Français']
+    ['ky', 'Кыргызча', 'kg'], ['ru', 'Русский', 'ru'], ['en', 'English', 'gb'],
+    ['zh', '中文', 'cn'], ['de', 'Deutsch', 'de'], ['fr', 'Français', 'fr']
   ];
   const programPages = [['partners', d.partners], ['education', education]];
   const navItems = [
@@ -208,8 +208,8 @@
       <div class="language-intro"><span class="icon-tile">${globe}</span>
         <div><h2>${esc(d.languageTitle)}</h2><p>${esc(d.languages)}</p></div>
       </div>
-      <ul class="consultation-languages" role="list">${consultationLanguages.map(([language, name]) =>
-        `<li lang="${language}">${name}</li>`).join('')}</ul>
+      <ul class="consultation-languages" role="list">${consultationLanguages.map(([language, name, flag]) =>
+        `<li lang="${language}"><img src="${base}assets/flags/${flag}.svg" alt="" width="24" height="18"><span>${name}</span></li>`).join('')}</ul>
     </section>`;
   const topicList = (topics, heading = 'h4') => `
     <ul class="program-topics" role="list">${topics.map(([title, copy]) => `

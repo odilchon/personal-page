@@ -856,7 +856,8 @@ h3 { letter-spacing: -.028em; }
 .program-card h3 a { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; }
 .program-card h3 a svg { flex: none; }
 .language-block, .about-care { background: var(--white); border: 1px solid var(--surface-line); border-radius: var(--round-card); }
-.language-block .consultation-languages li { background: var(--paper); border: 0; }
+.language-block .consultation-languages li { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); border: 0; }
+.consultation-languages img { display: block; width: 24px; height: 18px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
 .faq {
   max-width: none; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: 22px; align-items: start;
